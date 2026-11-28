@@ -98,6 +98,23 @@ async function initializeExhibitionArchive() {
             }
     );
 
+    // Identify the newest published exhibiton.
+    const featuredExhibition = exhibitions[0];
+
+    // Find its leading published artwork.
+
+    const featuredArtwork = artworks.find(
+
+        artwork =>
+            artwork.exhibition_id === featuredExhibition?.id
+    )
+
+    // Render the featured exhibition.
+    renderFeaturedExhibition(
+        featuredExhibition,
+        featuredArtwork
+    );
+
 }
 
 
