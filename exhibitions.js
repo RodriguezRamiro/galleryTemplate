@@ -135,11 +135,35 @@ function renderFeaturedExhibition(exhibition, artwork) {
 
     featured.className = "archive-featured";
 
-    const artowrkContainer = document.createElement("div");
+    const artworkContainer = document.createElement("div");
 
-    artowrkContainer.className = "archive-featured-artwork";
+    artworkContainer.className = "archive-featured-artwork";
 
     const image = document.createElement("img");
 
+    image.src = artwork.image_url;
+
+    image.alt = `${artwork.title} - artwork from ${exhibition.title}`;
+
+    image.loading = "eager";
+
+    artworkContainer.appendChild(image);
+
+    const details = document.createElement("div");
+
+    details.className = "archive-featured-details";
+
+    const eyebrow = document.createElement("p");
+
+    eyebrow.className = "eyebrow";
+
+    eyebrow.textContent = "Featured Exhibition";
+
+    const title = document.createElement("h2");
+
+    title.textContent = exhibition.title;
+
     
+
+
 }
