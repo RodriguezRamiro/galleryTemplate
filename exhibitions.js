@@ -188,7 +188,7 @@ function renderFeaturedExhibition(exhibition, artwork) {
 
     const link = document.createElement("a");
 
-    link.herf =
+    link.href =
     `./index.html?exhibition=${encodeURIComponent(exhibition.id)}`;
 
     link.className = "archive-exhibition-link";
