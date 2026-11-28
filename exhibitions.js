@@ -191,5 +191,6 @@ function renderFeaturedExhibition(exhibition, artwork) {
         details
     );
 
+    featuredContainer.replaceChildren(featured);
 
 }
