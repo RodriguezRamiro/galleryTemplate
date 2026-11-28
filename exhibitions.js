@@ -211,3 +211,11 @@ function renderFeaturedExhibition(exhibition, artwork) {
     featuredContainer.replaceChildren(featured);
 
 }
+
+
+
+/* =====================================================
+   START EXHIBITION ARCHIVE
+===================================================== */
+
+initializeExhibitionArchive();
