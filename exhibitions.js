@@ -164,9 +164,9 @@ function renderFeaturedExhibition(exhibition, artwork) {
     title.textContent = exhibition.title;
 
 
-    const descriptiopn = document.createElement("p");
+    const description = document.createElement("p");
 
-    descriptiopn.textContent = exhibition.description || "";
+    description.textContent = exhibition.description || "";
 
 
     const link = document.createElement("a");
@@ -177,6 +177,19 @@ function renderFeaturedExhibition(exhibition, artwork) {
     link.className = "archive-exhibition-link";
 
     link.textContent = "Enter Exhibition →";
+
+    details.append(
+        eyebrow,
+        title,
+        description,
+        link
+    );
+
+
+    featured.append(
+        artworkContainer,
+        details
+    );
 
 
 }
