@@ -130,4 +130,16 @@ function renderFeaturedExhibition(exhibition, artwork) {
 
         return
     }
+
+    const featured = document.createElement("article");
+
+    featured.className = "archive-featured";
+
+    const artowrkContainer = document.createElement("div");
+
+    artowrkContainer.className = "archive-featured-artwork";
+
+    const image = document.createElement("img");
+
+    
 }
