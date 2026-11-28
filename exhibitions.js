@@ -51,7 +51,7 @@ async function loadPublishedExhibitionArtworks(){
             `)
             .eq("published", true)
             .not("exhibition_id", "is", null)
-            .order("sort_order", {ascending: false });
+            .order("sort_order", {ascending: true });
 
     if (error) {
 
