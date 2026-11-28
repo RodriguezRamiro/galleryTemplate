@@ -163,7 +163,20 @@ function renderFeaturedExhibition(exhibition, artwork) {
 
     title.textContent = exhibition.title;
 
-    
+
+    const descriptiopn = document.createElement("p");
+
+    descriptiopn.textContent = exhibition.description || "";
+
+
+    const link = document.createElement("a");
+
+    link.herf =
+        `./index.html?exhibition=${encodedURIComponent(exhibition.id)}`;
+
+    link.className = "archive-exhibition-link";
+
+    link.textContent = "Enter Exhibition →";
 
 
 }
