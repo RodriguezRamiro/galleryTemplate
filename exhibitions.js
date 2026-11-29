@@ -276,6 +276,19 @@ function renderExhibitionArchive(exhibition, artworks){
 
             return
         }
+
+        const card = document.createElement("article");
+
+        card.className = "archive-card";
+
+        // Artwork image.
+
+        const artworkContainer =
+            document.createElement("div")
+
+        artworkContainer.className = "archive-card-artwork;
+
+        const image = document.createElement("img");
     })
 
 
