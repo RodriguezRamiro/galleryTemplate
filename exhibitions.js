@@ -270,7 +270,7 @@ function renderExhibitionArchive(exhibition, artworks){
         if (!artwork) {
 
             console.warn(
-                    "No representative artwork founf for:",
+                    "No representative artwork found for:",
                     exhibition.title
             );
 
