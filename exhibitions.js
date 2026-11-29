@@ -221,7 +221,20 @@ function renderFeaturedExhibition(exhibition, artwork) {
 
 function renderExhibitionArchive(exhibtion, artworks){
 
-    
+    const archiveSection =
+        document.querySelector(".archive-collection");
+
+    const archiveGrid =
+        document.querySelector("#archive-grid");
+
+    if (!archiveSection || !archiveGrid){
+
+        console.error(
+                "Exhibition archive containers not found."
+        );
+
+        return; 
+    }
 }
 
 
