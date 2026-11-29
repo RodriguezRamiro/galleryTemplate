@@ -213,6 +213,21 @@ function renderFeaturedExhibition(exhibition, artwork) {
 }
 
 
+/* =====================================================
+   PREVIOUS EXHIBITIONS ARCHIVE
+
+   Renders earlier published exhibitions.
+===================================================== */
+
+function renderExhibitionArchive(exhibtion, artworks){
+
+    
+}
+
+
+
+
+
 
 /* =====================================================
    START EXHIBITION ARCHIVE
