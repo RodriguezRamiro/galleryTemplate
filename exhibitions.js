@@ -267,6 +267,15 @@ function renderExhibitionArchive(exhibition, artworks){
 
         // Skip exhibtions without representative artwork.
 
+        if (!artwork) {
+
+            console.warn(
+                    "No representative artwork founf for:",
+                    exhibition.title
+            );
+
+            return
+        }
     })
 
 
