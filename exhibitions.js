@@ -286,7 +286,7 @@ function renderExhibitionArchive(exhibition, artworks){
         const artworkContainer =
             document.createElement("div")
 
-        artworkContainer.className = "archive-card-artwork;
+        artworkContainer.className = "archive-card-artwork";
 
         const image = document.createElement("img");
     })
