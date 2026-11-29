@@ -219,7 +219,7 @@ function renderFeaturedExhibition(exhibition, artwork) {
    Renders earlier published exhibitions.
 ===================================================== */
 
-function renderExhibitionArchive(exhibtion, artworks){
+function renderExhibitionArchive(exhibition, artworks){
 
     const archiveSection =
         document.querySelector(".archive-collection");
@@ -233,8 +233,28 @@ function renderExhibitionArchive(exhibtion, artworks){
                 "Exhibition archive containers not found."
         );
 
-        return; 
+        return;
     }
+
+    // Exclude the newest exhibitoin.
+    // It is already displayed in the feautured section.
+
+    const previousExhibitions = exhibition.slice(1);
+
+    // Clear any exhisting archive cards.
+
+    archiveGrid.replaceChildren();
+
+    // Hide the archive section when no previous exhibition exist.
+
+    if (previousExhibitions.length === 0){
+
+        archiveSection.hidden = true
+
+        return;
+    }
+
+    
 }
 
 
