@@ -254,7 +254,22 @@ function renderExhibitionArchive(exhibition, artworks){
         return;
     }
 
-    
+    archiveSection.hidden = false;
+
+    previousExhibitions.forEach(exhibition => {
+
+        // Find the leading artwork for this exhibtion.
+
+        const artwork = artwork.find(
+            item =>
+                item.exhibition_id === exhibition.id
+        );
+
+        // Skip exhibtions without representative artwork.
+
+    })
+
+
 }
 
 
