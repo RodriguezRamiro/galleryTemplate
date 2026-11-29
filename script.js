@@ -329,6 +329,11 @@ const Gallery = {
 
     get collection() {
 
+        if (this.isExhibitionView) {
+
+                return this.exhibitionArtworks;
+        }
+
         return [...this.published].sort(
             (a, b) => b.sort_order - a.sort_order);
     },
