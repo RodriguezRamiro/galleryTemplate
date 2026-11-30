@@ -115,6 +115,13 @@ async function initializeExhibitionArchive() {
         featuredArtwork
     );
 
+    // Render previous published exhibitions.
+
+    renderExhibitionArchive(
+        exhibitions,
+        artworks
+    );
+
 }
 
 
