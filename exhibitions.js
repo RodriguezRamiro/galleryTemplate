@@ -298,6 +298,21 @@ function renderExhibitionArchive(exhibition, artworks){
         image.loading = "lazy";
 
         artworkContainer.appendChild(image);
+
+        // Exhibition details.
+
+        const details = document.createElement("div");
+
+        details.className = "archive-card-details";
+
+        const title = document.createElement("h3");
+
+        title.textContent = exhibition.title;
+
+        const description  = document.createElement("p");
+
+        description.textContent =
+            exhibition.description || "";
     })
 
 
