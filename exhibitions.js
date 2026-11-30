@@ -289,6 +289,15 @@ function renderExhibitionArchive(exhibition, artworks){
         artworkContainer.className = "archive-card-artwork";
 
         const image = document.createElement("img");
+
+        image.src = artwork.image_url;
+
+        image.alt =
+            `${artwork.title} - artwork from ${exhibition.title}`;
+
+        image.loading = "lazy";
+
+        artworkContainer.appendChild(image);
     })
 
 
