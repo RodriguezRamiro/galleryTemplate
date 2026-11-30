@@ -313,7 +313,31 @@ function renderExhibitionArchive(exhibition, artworks){
 
         description.textContent =
             exhibition.description || "";
-    })
+
+        // Exhibition Link.
+
+        const link = document.createElement("a");
+
+        link.href =
+        `/?exhibition=${encodeURIComponent(exhibition.id)}`;
+
+        link.className = "archive-exhibition-link";
+
+        link.textContent = "explore Exhibition →";
+
+        details.append(
+            title,
+            description,
+            link
+        );
+
+        card.append(
+            artworkContainer,
+            details
+        );
+
+        archiveGrid.appendChild(card);
+    });
 
 
 }
