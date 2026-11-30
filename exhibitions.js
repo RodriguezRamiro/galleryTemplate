@@ -323,7 +323,7 @@ function renderExhibitionArchive(exhibition, artworks){
 
         link.className = "archive-exhibition-link";
 
-        link.textContent = "explore Exhibition →";
+        link.textContent = "Explore Exhibition →";
 
         details.append(
             title,
@@ -338,6 +338,8 @@ function renderExhibitionArchive(exhibition, artworks){
 
         archiveGrid.appendChild(card);
     });
+
+    // Hide 
 
 
 }
