@@ -339,8 +339,12 @@ function renderExhibitionArchive(exhibition, artworks){
         archiveGrid.appendChild(card);
     });
 
-    // Hide 
+    // Hide the seciton if no exhibitions could be rendered.
 
+    if ( archiveGrid.children.length === 0) {
+
+        archiveSection.hidden = true;
+    };
 
 }
 
