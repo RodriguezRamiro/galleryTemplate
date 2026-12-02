@@ -1,3346 +1,946 @@
-/* =====================================================
-
-    CRAFTMANCER STUDIOS
-    Digital Exhibition Stylesheet
-    Version 2.0
-
-    ----------------------------------------------------
-
-    Every visual decision should support the artwork.
-
-    Nothing should compete for attention.
-
-    Light guides the eye.
-    Shadow creates depth.
-    Space encourages reflection.
-
-    The visitor should leave with the same feeling
-    as quietly exiting a gallery.
-
-    Crafted by
-
-    IVI Creative Engineering
-
-===================================================== */
-
-/* =====================================================
-    {kept for tempalte usage}
-   ARTISTIC SHAM
-   Natural Light Atelier
-   Main Stylesheet
-===================================================== */
-
-
-/* =====================================================
-   FOUNDATIONS
-
-   The visual language draws inspiration from
-   museum walls, natural linen, aged paper,
-   charcoal, and classical oil paintings
-   illuminated by soft daylight.
-
-   These variables establish the atmosphere
-   carried throughout the exhibition.
-===================================================== */
-
-
-
-/* =====================================================
-   VARIABLES
-===================================================== */
-
-:root {
-
-    /* ==========================================
-       MATERIAL PALETTE
-    ========================================== */
-
-    /* Colors */
-
-    /* Museum Wall */
-    --bg: #EDEDE9;
-
-    /* Soft Ivory */
-    --surface: #F5F5F2;
-
-    /* Aged Limestone */
-    --surface-alt: #E5E4DF;
-
-    /* Deep Walnut Ink */
-    --text: #57544F;
-
-    /* Muted Graphite */
-    --text-light: #858079;
-
-    /* Dark Walnut */
-    --heading: #181716;
-
-    /* Antique Bronze */
-    --accent: #7C5C3E;
-
-    /* Weathered Bronze */
-    --accent-hover: #8D6B4D;
-
-    /* Natural Frame */
-    --border: rgba(24, 23, 22, 0.14);
-
-
-    /* ==========================================
-       TYPOGRAPHY
-    ========================================== */
-
-    --font-heading:
-        "Cormorant Garamond",
-        serif;
-
-    --font-body:
-        "Inter",
-        sans-serif;
-
-
-    /*
-        Modular Type Scale
-
-        Calm hierarchy.
-
-    */
-
-    --fs-xs: .875rem;
-    --fs-sm: 1rem;
-    --fs-md: 1.125rem;
-    --fs-lg: 1.5rem;
-    --fs-xl: 2.5rem;
-    --fs-display: clamp(3.5rem, 8vw, 6.5rem);
-
-    /* ==========================================
-       SPACING SYSTEM
-
-       Spacious layouts encourage contemplation.
-    ========================================== */
-
-    --space-xs: .5rem;
-    --space-sm: 1rem;
-    --space-md: 2rem;
-    --space-lg: 4rem;
-    --space-xl: 8rem;
-    --space-xxl: 12rem;
-
-    /* ==========================================
-       LAYOUT
-    ========================================== */
-
-    --container: 1280px;
-
-    --content-width: 760px;
-
-    --reading-width: 68ch;
-
-
-
-    /* ==========================================
-       MOTION
-
-       Movement should feel patient.
-       Never hurried.
-    ========================================== */
-
-    --transition-fast: 250ms ease;
-
-    --transition:
-        400ms ease;
-
-    --transition-slow:
-        700ms ease;
-
-        /* ==========================================
-       ELEVATION
-
-       Paintings possess weight.
-       Shadows remain restrained.
-    ========================================== */
-
-    --shadow-soft:
-    0 10px 30px
-    rgba(34,30,34,.08);
-
-    --shadow-gallery:
-    0 20px 60px
-    rgba(34,30,34,.10);
-
-    /* ==========================================
-       BORDER RADIUS
-
-       Kept intentionally subtle.
-    ========================================== */
-
-    --radius-sm: .25rem;
-
-    --radius-md: .5rem;
-
-}
-
-
-/* =====================================================
-   EVENING EXHIBITION aka DARK THEME
-
-   The gallery after sunset.
-
-   Preserve the warmth of the collection while
-   allowing the artwork to emerge from deeper,
-   quieter surroundings.
-
-   Dark mode should never feel synthetic.
-===================================================== */
-
-[data-theme="dark"] {
-
-    /* ==============================================
-        MATERIAL PALETTE
-    ================================================*/
-
-    /* Gallery Interior */
-    --bg: #0E0D0C;
-
-    /* Charcoal Canvas */
-    --surface: #1C1A18;
-
-    /* Weathered Walnu */
-    --surface-alt: #151412;
-
-    /* Soft Linen */
-    --text: #A39E95;
-
-    /* Aged Paper */
-    --text-light: #6E6961;
-
-    /* Ivory */
-    --heading: #ECEAE4;
-
-    /* Antique Gold */
-    --accent: #C5A47E;
-
-    /* Burnished Copper */
-    --accent-hover: #bf8752;
-
-    /* Dark Frame */
-    --border: rgba(236, 234, 228, 0.12);
-
-    /* ==========================================
-       ELEVATION
-    ========================================== */
-
-    --shadow-soft:
-    0 15px 40px
-    rgba(0,0,0,.30);
-
-    --shadow-gallery:
-    0 30px 80px
-    rgba(0,0,0,.45);
-
-}
-
-
-
-
-/* =====================================================
-   CANVAS PREPARATION aka RESET
-
-   Establish a predictable Foundaiton before the exhibit
-   begins.
-
-   Remove browser inconsistencies while preserving
-   accesibility and natural document flow.
-===================================================== */
-
-*,
-*::before,
-*::after {
-
+/* ==========================================================================
+   1. HERMETIC PALETTE & MAGNUM OPUS TOKENS
+   ========================================================================== */
+   :root {
+    /* ALBEDO (Light Mode: Aged Vellum & Iron Gall Ink) */
+    --bg-primary: #eae6df;
+    --bg-secondary: #e1dcd2;
+    --bg-elevated: #f3f0ea;
+    --text-primary: #171513;
+    --text-secondary: #4e4942;
+    --text-muted: #7d756b;
+    --accent-gold: #9a7532;     /* Burnished Sol / Gold */
+    --accent-rubedo: #852b22;   /* Cinnabar / Philosopher's Stone */
+    --border: rgba(23, 21, 19, 0.16);
+    --border-strong: rgba(154, 117, 50, 0.45);
+    --viewer-backdrop: rgba(8, 7, 7, 0.97);
+
+    /* Typography */
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Geometry & Motion */
+    --container-max: 1280px;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --section-space: clamp(5.5rem, 11vw, 9.5rem);
+    --ease-esoteric: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* NIGREDO (Dark Mode: Obsidian & Illuminated Gold Leaf) */
+  [data-theme="dark"],
+  body.dark-mode {
+    --bg-primary: #0a0908;
+    --bg-secondary: #110f0d;
+    --bg-elevated: #171412;
+    --text-primary: #e8e2d6;
+    --text-secondary: #9c9488;
+    --text-muted: #635c53;
+    --accent-gold: #c8a256;
+    --accent-rubedo: #a83c30;
+    --border: rgba(200, 162, 86, 0.14);
+    --border-strong: rgba(200, 162, 86, 0.42);
+  }
+
+  /* ==========================================================================
+     2. BASE RESET & GRIMOIRE TEXTURE
+     ========================================================================== */
+  *, *::before, *::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-
-    box-sizing: border-box;
-
-}
-
-html {
-
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-
-}
-
-body {
-
-    min-height: 100vh;
-
-    background: var(--bg);
-
-    color: var(--text);
-
-    font-family: var(--font-body);
-
-    font-size: var(--fs-sm);
-
-    line-height: 1.7;
-
-    text-rendering: optimizeLegibility;
-
-    -webkit-font-smoothing: antialiased;
-
-    -moz-osx-font-smoothing: grayscale;
-
-    overflow-x: hidden;
-
-}
-
-body.viewer-open {
-
-    overflow: hidden;
-}
-
-img,
-picture {
-    display: block;
-
-    max-width: 100%;
-
-    height: auto;
-}
-
-svg {
-
-    display: block;
-}
-
-a {
-    color: inherit;
-
-    text-decoration: none;
-}
-
-button,
-input,
-select,
-textarea {
-
-    font: inherit;
-
-    color: inherit;
-
-    background: none;
-
-    border: none;
-
-}
-
-button {
-
-    cursor: pointer;
-
-}
-
-textarea {
-
-    resize: vertical;
-}
-
-ul,
-ol {
-
-    list-style: none;
-}
-
-
-/* =====================================================
-   TYPOGRAPHY
-
-   Typography establishes the rhythem of the exhibition.
-
-   Classical serif headings provide elegance and
-   permanance, while restrained sans-serif body copy
-   offers clarity without competing for attention.
-
-   Every line should encourage the visitor to slow down.
-===================================================== */
-
-
-h1,
-h2,
-h3,
-h4 {
-
-    font-family: var(--font-heading);
-
-    color: var(--heading);
-
-    font-weight: 500;
-
-    line-height: 1.05;
-
-    letter-spacing: -.02em;
-
-    text-wrap: balance;
-
-}
-
-
-
-h1 {
-
-    font-size: var(--fs-display);
-
-    max-width: 10ch;
-
-}
-
-
-
-h2 {
-
-    font-size: var(--fs-xl);
-
-    margin-bottom: var(--space-sm);
-
-}
-
-
-
-h3 {
-
-    font-size: var(--fs-lg);
-
-}
-
-
-/* ==========================================
-   BODY COPY
-========================================== */
-
-
-p {
-
-    max-width: var(--reading-width);
-
-    color: var(--text-light);
-
-    font-size: var(--fs-sm);
-
-    line-height: 1.9;
-
-}
-
-
-/* ==========================================
-   SMALL TEXT
-========================================== */
-
-small {
-
-    font-size: var(--fs-xs);
-
-    color: var(--text-light);
-
-}
-
-
-
-/* ==========================================
-   EXHIBITION LABELS
-========================================== */
-
-.eyebrow {
-
-    display: inline-block;
-
-    color:var(--accent);
-
-    font-weight: 600;
-
-    letter-spacing:.35rem;
-
-    font-size: var(--fs-xs);
-
-    margin-bottom:1.5rem;
-
-    text-transform: uppercase;
-
-}
-
-/* ==========================================
-   LINKS
-========================================== */
-
-a {
-
-    transition:
-
-        color var(--transition),
-
-        opacity var(--transition);
-
-}
-
-a:hover {
-
-    color: var(--accent);
-}
-
-
-
-
-
-/* ==========================================
-   TEXT SELECTION
-========================================== */
-
-::selection {
-    background: var(--accent);
-
-    color: var(--heading);
-}
-
-
-/* ==========================================
-   CATALOG DETAILS
-
-   Quiet supporting information inspired by
-   museum placards.
-========================================== */
-
-.catalog-number,
-.medium,
-.dimensions,
-.viewer-medium {
-
-    font-size: var(--fs-xs);
-
-    letter-spacing: .12em;
-
-    text-transform: uppercase;
-
-    color: var(--text-light);
-
-}
-
-.artist-statement {
-
-    font-style: italic;
-
-    color: var(--text);
-
-    border-left: 2px solid var(--border);
-
-    padding-left: var(--space-md);
-}
-
-
-
-/* =====================================================
-   LAYOUT
-
-   Establish the physcial rythem of the exhibition.
-
-   Generous spacing, restrained widths, and
-   thoughtful aligment allow each section to
-   breathe without competing for attention.
-
-   The layout should feel architectural rather
-   than decorative.
-===================================================== */
-
-
-/* ==========================================
-   CONTAINER
-
-   Every exhibition shares the same visual frame.
-========================================== */
-
-.container {
-
-    width:min(
-        calc(100% - 3rem),
-        var(--container)
-    );
-
-    margin-inline: auto;
-
-}
-
-
-
-/* ==========================================
-   SECTION RHYTHM
-
-   Space is part of the exhibition.
-   Every section deserves room to breathe.
-========================================== */
-
-section {
-
-    position: relative;
-
-    padding: var(--space-xl) 0;
-
-}
-
-/*
-
-Certain sections deserve additional breathing room.
-
-*/
-
-.arrival,
-.inquiry {
-
-    padding-block: var(--space-xxl)
-}
-
-
-/*
-
-The Disclosing signature should quietly
-dissolve into the end of the page.
-
-*/
-
-.site-footer {
-
-    padding: var(--space-sm)
-    0
-    var(--space-sm);
-
-}
-
-
-/* ==========================================
-   SECTION HEADERS
-========================================== */
-
-.section-header {
-
-    margin-bottom: var(--space-lg);
-
-    max-width: 42rem;
-
-}
-
-.section-header h2 {
-
-margin-bottom: var(--space-sm);
-
-}
-
-
-
-/* ==========================================
-   READING WIDTH
-
-   Long-form text should remain comfortable
-   regardless of screen size.
-========================================== */
-
-.intro,
-.artist-statement p,
-.journal p,
-.contact-subtext {
-
-    max-width: var(--reading-width);
-
-}
-
-
-/* ==========================================
-   SPLIT LAYOUT
-
-   Used where artwork and narrative exist
-   together in equal conversation.
-========================================== */
-
-.split-layout {
-
-    display:grid;
-
-    grid-template-columns:
-
-        repeat(2, minmax(0,1fr));
-
-    gap: clamp(
-        3rem,
-        6vw,
-        8rem
-    );
-
-    align-items: center;
-
-}
-
-
-
-/* ==========================================
-   GRID HELPERS
-========================================== */
-
-.collection-grid,
-.journal-grid {
-
-    display: grid;
-
-    gap: var(--space-lg);
-}
-
-
-/* ==========================================
-   CONTENT FLOW
-
-   Consistent vertical rhythm throughout
-   the exhibition.
-========================================== */
-
-.container > * + * {
-
-    margin-top: var(--space-md);
-}
-
-
-
-
-
-/* =====================================================
-   NAVIGATION
-
-   Quiet guidance.
-
-   The navigation remains present without
-   competing for the exhibition itself.
-
-   It should feel archetectural rather than
-   decorative. Always available never demanding.
-===================================================== */
-
-
-
-
-/* ==========================================
-   SITE HEADER
-========================================== */
-
-.site-header {
-
-    position:fixed;
-
-    inset: 0 0 auto 0;
-
-    z-index:1000;
-
-    transition:
-
-    background-color var(--transition),
-
-    border-color var(--transition),
-
-    backdrop-filter var(--transition);
-
-}
-
-
-/*
-    The header quietly separates itself
-    from the artwork as the visitor scrolls.
-*/
-
-.site-header.scrolled {
-    background:
-
-        color-mix(
-            in srgb,
-            var(--bg) 88%,
-            transparent
-        );
-
-        backdrop-filter: blur(18px);
-
-        border-bottom: 1px solid var(--border);
-}
-
-
-
-/* ==========================================
-   NAVIGATION CONTAINER
-========================================== */
-
-.navigation {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    min-height: 90px;
-
-    align-items:center;
-
-}
-
-
-/* ==========================================
-   BRAND SIGNATURE
-========================================== */
-
-.logo {
-
-    font-family: var(--font-heading);
-
-    font-size: clamp(
-        1.8rem,
-        2vw,
-        2.3rem
-    );
-
-    font-weight: 500;
-
-    letter-spacing: -.02em;
-
-
-
-}
-
-.logo:hover {
-
-    color: var(--accent);
-
-}
-
-
-/* ==========================================
-   PRIMARY NAVIGATION
-========================================== */
-
-.nav-links {
-
-    display:flex;
-
-    align-items: center;
-
-    gap: clamp(
-        2rem,
-        4vw,
-        3.5rem
-    );
-
-}
-
-
-
-.nav-links a {
-
-    position: relative;
-
-    color: var(--text-light);
-
-    font-size: .95rem;
-
-
-}
-
-
-.nav-links a:hover {
-
-    color: var(--heading);
-
-}
-
-
-
-/*
-    A restrained udnderline inspired by
-    gallery labels.
-
-*/
-
-.nav-links a::after {
-
-    content:"";
-
-    position:absolute;
-
-    left: 0;
-
-    bottom: -.5rem;
-
-    width:0;
-
-    height:1px;
-
-    background:var(--accent);
-
-    transition:var(--transition);
-
-}
-
-
-
-.nav-links a:hover::after,
-.nav-links a:focus-visible::after {
-
-    width:100%;
-
-}
-
-.navigation-actions {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: .75rem;
-}
-
-
-/* ==========================================
-   EXHIBITION NAVIGATION DROPDOWN
-========================================== */
-
-.nav-dropdown {
-
-    position: relative;
-
-}
-
-.nav-dropdown-toggle {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: .5rem;
-
-    color: var(--text-light);
-
-    font-size: .95rem;
-
-    cursor: pointer;
-
-    transition: color var(--transition);
-
-}
-
-.nav-dropdown-toggle:hover {
-
-    color: var(--accent);
-
-}
-
-.nav-dropdown-menu {
-
-    position: absolute;
-
-    top: calc(100% + 1rem);
-
-    left: 0;
-
-    min-width: 240px;
-
-    padding: .75rem 0;
-
-    background: var(--bg);
-
-    border: 1px solid var(--border);
-
-    box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
-
-    z-index: 1000;
-
-}
-
-.nav-dropdown-menu[hidden] {
-
-    display: none;
-
-}
-
-.nav-dropdown-menu li {
-
-    list-style: none;
-
-}
-
-.nav-dropdown-menu a {
-
-    display: block;
-
-    padding: .7rem 1.25rem;
-
-    color: var(--text-light);
-
-    font-size: .9rem;
-
-    transition:
-        color var(--transition),
-        background-color var(--transition);
-
-}
-
-.nav-dropdown-menu a:hover {
-
-    color: var(--accent);
-
-    background-color: rgba(0, 0, 0, .04);
-
-}
-
-.nav-dropdown-menu .view-all-exhibitions {
-
-    margin-top: .5rem;
-
-    padding-top: 1rem;
-
-    border-top: 1px solid var(--border);
-
-}
-
-
-/* ==========================================
-   MOBILE TOGGLE
-
-   Hidden until smaller viewports.
-========================================== */
-
-.menu-toggle,
-.theme-toggle {
-    display: grid;
-
-    place-items: center;
-
-    width: 2.5rem;
-    height: 2.75rem;
-
-    color: var(--heading);
-
-    border: 1px solid transparent;
-    transition:
-        color var(--transition),
-        border-color var(--transition),
-        background-color var(--transition);
-
-}
-
-.menu-toggle {
-
-    display: none;
-
-    font-size: 1.35rem;
-}
-
-.theme-toggle {
-
-    font-size: 1rem;
-}
-
-.menu-toggle:hover,
-.theme-toggle:hover {
-
-    color: var(--accent);
-
-    border-color: var(--border);
-}
-
-/* Menu Icon */
-
-.menu-icon {
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    gap: 5px;
-
-    width: 20px;
-}
-
-.menu-icon span {
-
-    display: block;
-
-    width: 100%;
-
-    height: 1px;
-
-    background: currentColor;
-
-    transition:
-        width 300ms ease,
-        transform 300ms ease;
-}
-
-.menu-icon span:nth-child(2) {
-
-    width: 70%;
-}
-
-.menu-toggle:hover .menu-icon span:nth-child(2) {
-
-    width: 100%;
-}
-
-
-/* ==========================================
-   EDITORIAL MENU ICON
-========================================== */
-
-
-.menu-icon {
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    gap: 5px;
-
-    width: 20px;
-}
-
-.menu-icon span {
-
-    display: block;
-
-    width: 100%;
-
-    height: 1px;
-
-    background: currentColor;
-
-    transition:
-        width 300ms ease,
-        transform 300ms ease,
-        opacity 300ms ease;
-}
-
-/* Subtle asymmetry */
-
-.menu-icon span:nth-child(2) {
-
-    width: 70%;
-}
-
-/* Hover */
-
-.menu-toggle:hover .menu-icon span:nth-child(2) {
-
-    width: 100%;
-}
-
-/* Open navigation */
-
-.menu-toggle.open .menu-icon span:first-child {
-
-    transform: translateY(6px) rotate(45deg);
-}
-
-.menu-toggle.open .menu-icon span:nth-child(2) {
-
-    opacity: 0;
-}
-
-.menu-toggle.open .menu-icon span:last-child {
-
-    transform: translateY(-6px) rotate(-45deg);
-}
-
-
-/* ==========================================
-   EDITORIAL THEME ICON
-========================================== */
-
-.theme-icon {
-
-    position: relative;
-
-    display: block;
-
-    width: 21px;
-
-    height: 21px;
-}
-
-.theme-icon svg {
-
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    fill: none;
-
-    stroke: currentColor;
-
-    stroke-width: 1.3;
-
-    stroke-linecap: round;
-
-    stroke-linejoin: round;
-
-    transition:
-        opacity 350ms ease,
-        transform 350ms ease;
-}
-
-/* Default: ligth theme, show moon */
-
-.theme-icon .sun-icon {
-
-    opacity: 0;
-
-    transform: rotate(45-deg) scale(.7);
-}
-
-.theme-icon {
-
-    opacity: 1;
-
-    transform: rotate(0) scale(1);
-}
-
-/* Dark theme, show sun */
-
-html[data-theme="dark"] .theme-icon .sun-icon {
-
-    opacity: 1;
-
-    transform: rotate(0) scale(1);
-}
-
-html[data-theme="dark"] .theme-icon .moon-icon {
-
-    opacity: 0;
-
-    transform: rotate(45deg) scale(.7);
-}
-
-
-
-/* =====================================================
-   ARRIVAL / HERO
-
-   The exhibition begins here.
-
-   Spacious typography restrained motion,
-   and generous breathing room establish the
-   rhythm carried throoughout the experience.
-
-   Nothing competes for attention.
-   The artwork has not yet appeared, only a
-   promise of it.
-===================================================== */
-
-
-
-/* ==========================================
-   ARRIVAL SECTION
-========================================== */
-
-.arrival {
-
-
-    min-height: 100vh;
-
-    display: flex;
-
-    align-items: center;
-
-    padding-block: clamp(6rem, 10vh, 8rem);
-
-}
-
-/*
-    Arrival Editorial Layout
-*/
-
-.arrival-layout {
-
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, .85fr)
-        minmax(0, 1.15fr);
-
-    align-items: start;
-
-    gap: clamp(
-        3rem,
-        7vw,
-        8rem
-    );
-}
-
-/*
-    Studio Introduction
-*/
-
-
-.arrival-content {
-
-    max-width: 34rem;
-
-}
-
-
-/* ==========================================
-   INTRODUCTION
-========================================== */
-
-
-.intro {
-
-    margin:
-        var(--space-md)
-        0
-        var(--space-lg);
-
-    max-width: 38rem;
-
-    color: var(--text-light);
-
-    font-size: var(--fs-md);
-
-    line-height: 1.9;
-
-}
-/*
-    Prevent the general Container spacing
-    from pushing the featred artwork down.
-*/
-
-.arrival-layout > .featured-work {
-    display: flex;
-
-    justify-content: center;
-
-    min-width: 0;
-
-    margin-top: 0;
-
-}
-
-
-/* ==========================================
-   EXHIBITION INVITATION
-
-   A restrained call forward rather than
-   a traditional call-to-action.
-========================================== */
-
-.text-link {
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap:.75rem;
-
-    padding-bottom: .4rem;
-
-    border-bottom:
-
-        1px solid var(--accent);
-
-    color: var(--heading);
-
-
-    transition:
-        gap var(--transition),
-
-        color var(--transition),
-
-        border-color var(--transition);
-
-}
-
-.text-link:hover {
-
-    gap: 1rem;
-
-    color: var(--accent);
-}
-
-.text-link:hover::after {
-
-    transform:
-
-        translateX(.35rem);
-
-}
-
-
-
-/* =====================================================
-   CURRENT EXHIBITION
-
-   The visitor has entered the first gallery.
-
-   Establish context before presenting inddividual
-   works. Infromation is displayed with the quiet
-   confidence of a museum placard.
-
-   Every detail suppourts the artwork without
-   competing for it.
-===================================================== */
-
-
-/* ==========================================
-   EXHIBITION
-========================================== */
-
-
-.exhibition {
-
-    border-top:
-
-        1px solid var(--border);
-
-}
-
-
-/* ==========================================
-   EXHIBITION DETAILS
-
-   Museum-style catalog information.
-========================================== */
-
-.exhibition-details {
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap: clamp(
-        2rem,
-        5vw,
-        5rem
-    );
-
-    margin-top: var(--space-lg);
-
-
-}
-
-.exhibition-details div {
-    min-width: 12rem;
-
-}
-
-
-.exhibition-details dt {
-
-    margin-bottom: .5rem;
-
-    color: var(--accent);
-
-    font-size: var(--fs-xs);
-
-    font-weight: 600;
-
-    text-transform: uppercase;
-
-    letter-spacing: .2em;
-
-}
-
-
-
-.exhibition-details dd {
-
-    color: var(--heading);
-
-    font-family: var(--font-heading);
-
-    font-size: var(--fs-lg);
-
-}
-
-
-/* =====================================================
-   FEATURED ARTWORK
-
-   The exhibition's emotional center.
-
-   One work is given pace to stand apart from
-   the collection. Typography and composition
-   remain restrained, allowing the painting to
-   become the primary voice.
-
-   Every element exists to suppourt observation.
-===================================================== */
-
-
-/* ==========================================
-   FEATURED LAYOUT
-========================================== */
-
-.featured-piece {
-
-    display: block;
-
-    width: 100%;
-}
-
-/*
-    Featured Artwork Image
-*/
-
-.artwork-image {
-
-    width: 100%;
-
-    aspect-ratio: 4 / 5;
-
-    overflow: hidden;
-
-    background: var(--surface);
-}
-
-
-/*
-    Arrival Featured Image
-*/
-
-.arrival-layout .featured-piece {
-
-    width: 100%;
-
-    max-width: 440px;
-
-    margin-inline: auto;
-
-}
-
-.arrival-layout .artwork-image {
-
-    width: 100%;
-
-    aspect-ratio: 4 / 5;
-
-}
-
-
-
-/*
-    Featured Artwork Details
-*/
-
-.arrival-layout .artwork-image img {
-
-    display: block;
-
-    width: 100%;
-
-    height: 100%;
-
-    max-width: 100%;
-
-    object-fit: contain;
-
-    transition: transform 900ms ease;
-
-}
-
-.featured-piece .artwork-details {
-
-    padding-top: var(--space-md);
-}
-
-.featured-piece .artist-statement {
-
-    margin: var(--space-md) 0;
-}
-
-
-
-/*
-    Artowrork Interaction
-
-    The painting should feel alive,
-    never animated.
-*/
-
-.artwork-image:hover img {
-
-    transform: scale(1.02);
-
-}
-
-
-
-/* ==========================================
-   EXHIBITION LABELS
-========================================== */
-
-.catalog-number {
-
-    display: inline-block;
-
-    margin-bottom: var(--space-sm);
-
-    color:var(--accent);
-
-    font-size: var(--fs-xs);
-
-    font-weight: 600;
-
-    letter-spacing: .25em;
-
-    text-transform: uppercase;
-
-}
-
-.artwork-meta {
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: .5rem 1rem;
-}
-
-.medium,
-.dimensions {
-
-    color: var(--text-light);
-
-    font-size: var(--fs-sm);
-
-}
-
-/* ==========================================
-   ARTIST STATEMENT
-
-   Inspired by museum catalogue essays.
-========================================== */
-
-
-.artist-statement {
-
-    margin: var(--space-lg)
-    0;
-
-}
-
-
-
-.artist-statement h3 {
-
-    margin-bottom:
-
-        var(--space-sm);
-
-    font-size:
-
-        1.35rem;
-
-}
-
-
-.artist-statement p {
-
-    font-style: italic;
-
-    color: var(--text);
-
-}
-
-
-
-
-/* ==========================================
-   EXHIBITION INVITATION
-========================================== */
-
-.featured-piece .text-link {
-
-    margin-top:
-
-        var(--space-md);
-
-        color: var(--text);
-
-}
-
-
-
-/* =====================================================
-   COLLECTION
-
-   Every work deserves equal consideration.
-
-   The grid Exists only to organize the exhibition,
-   never to compete with it.
-
-   Consistent spacing and restrained interaction
-   ecourage exporation at the visitors own pace.
-===================================================== */
-
-/* ==========================================
-   COLLECTION GRID
-========================================== */
-
-
-.collection-grid {
-
-    display:grid;
-
-    grid-template-columns:
-
-        repeat(12,minmax(0,1fr));
-
-    column-gap: clamp(2.5rem, 4vw, 5rem);
-
-    row-gap: clamp(5rem, 8vw, 9rem);
-
-    align-items: start;
-
-}
-
-
-
-/* ==========================================
-   ARTWORK CARD
-
-   Each card represents a single work.
-   Nothing should distract from the painting.
-========================================== */
-
-.artwork-card {
-
-    grid-column: span 4;
-
-    display: flex;
-
-    flex-direction: column;
-
-    position: relative;
-
-    border: 1px solid var(--border);
-
-    border-radius: 4px;
-
-    transition: transform 0.3s ease, border-color 0.3s ease;
-
-    cursor: pointer;
-
-    overflow: hidden;
-
-}
-
-.artwork-card:hover {
-    transform: none;
-    border-color: var(--accent);
   }
 
-/* ==========================================
-   PAINTING
-========================================== */
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
 
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.6s var(--ease-esoteric), color 0.6s var(--ease-esoteric);
+    overflow-x: hidden;
+    /* Subtle radial vignette evoking candlelight on parchment/obsidian */
+    background-image: radial-gradient(
+      circle at 50% 18%,
+      color-mix(in srgb, var(--accent-gold) 5%, transparent),
+      transparent 65%
+    );
+  }
 
-
-.artwork-card figure {
-
-    position: relative;
-
-    overflow: hidden;
-
-    background: #161416;
-
-    border-radius: 4px;
-
-    box-shadow:
-    0 1px 1px rgba(0, 0, 0, .08),
-    0 12px 30px rgba(0, 0, 0, .10),
-    0 28px 60px rgba(0, 0, 0, .06);
-
-}
-
-
-
-.artwork-card img {
-
+  img {
     display: block;
-
-    width: 100%;
-
-    aspect-ratio: 4 / 5;
-
-    object-fit: cover;
-
-    transition:
-
-        transform 1100ms cubic-bezier(.22, .61, .36, 1),
-
-        filter 900ms ease;
-
-}
-
-
-/*
-    A restrained response that rewards
-    closer observation
-*/
-
-
-.artwork-card:hover img {
-
-    transform: scale(1.018);
-
-
-
-    filter: brightness(.97);
-}
-
-
-/* ==========================================
-   CATALOG INFORMATION
-========================================== */
-
-
-.artwork-card figcaption {
-
-    padding-top: clamp(.25rem, .8vw, .75rem);
-
-
-}
-
-
-
-.artwork-card h3 {
-
-    font-family: var(--font-heading);
-
-    font-size: clamp(1.7rem, 2.2vw, 2rem);
-
-    font-weight: 400;
-
-    letter-spacing: -.01em;
-
-    line-height: 1.1;
-
-    margin: .4rem 0 .6rem;
-
-}
-
-
-
-.artwork-card p {
-
-    color: var(--text-light);
-
-    font-size: 0.85rem;
-
-}
-
-
-/* ==========================================
-   EXHIBITION LINK
-========================================== */
-
-.artwork-card .text-link {
-
-    margin-top: var(--space-sm);
-}
-
-
-/* =====================================================
-   DIGITAL EXHIBITION VIEWER
-
-   The visitor has stepped away from the gallery wall.
-
-   One artwork.
-
-   No distractions.
-
-   Remove everything that does not deepen the
-   conversation between observer and painting
-
-   Attention is the rares from of generosity.
-===================================================== */
-
-/* ==========================================
-   VIEWER CONTAINER
-========================================== */
-
-.exhibition-viewer {
-
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 2000;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding: clamp(
-        2rem,
-        5vw,
-        4rem
-    );
-
-    background:
-        rgba(18,16,20,.96);
-
-        backdrop-filter: blur(12px);
-
-        opacity: 0;
-
-        visibility: hidden;
-
-        pointer-events: none;
-
-        transition:
-
-            opacity var(--transition-slow),
-
-            visibility var(--transition-slow);
-}
-
-/*
-    The gallery quietly dissapers.
-
-*/
-
-
-    .exhibition-viewer.active{
-
-        opacity: 1;
-
-        visibility: visible;
-
-        pointer-events: auto;
-
-    }
-
-
-/* ==========================================
-   ARTWORK
-========================================== */
-
-
-    .viewer-artwork {
-
-    max-width: min(
-        100%,
-        960px
-    );
-
-    max-height: calc(100vh - 5rem);
-
-    text-align: center;
-
-    }
-
-
-/* ==========================================
-   PAINTING
-========================================== */
-
-
-.viewer-artwork img{
-
-    width: auto;
-
-    max-height: 100%;
-
-    max-height:72vh;
-
-    margin-inline: auto;
-
-    object-fit: contain;
-
-    }
-
-
-
-/* ==========================================
-   CATALOG
-========================================== */
-
-
-.viewer-artwork figcaption{
-
-    margin-top: var(--space-lg);
-
-    }
-
-
-
-.viewer-title{
-
-    color: #ffffff;
-
-    margin-bottom: .75rem;
-
-    }
-
-
-
-.viewer-medium{
-
-    color: rgba(255,255,255, .75);
-
-    margin-bottom: var(--space-sm);
-
-}
-
-
-.viewer-description {
-
-    margin-inline: auto;
-
-    max-width: 42rem;
-
-    color: rgba(255,255,255, .82);
-
-}
-
-
-
-/* ==========================================
-   VIEWER CONTROLS
-
-   Present only when needed.
-
-   Quiet navigation between works.
-========================================== */
-
-.viewer-prev,
-.viewer-next,
-.viewer-close {
-
-    position: absolute;
-
-    display: grid;
-
-    place-items: center;
-
-    width: 3rem;
-
-    height: 3rem;
-
-    color: rgba(255,255,255, .75);
-
-    transition:
-
-        color var(--transition),
-
-        transform var(--transition);
-
-}
-
-
-
-.viewer-close {
-
-    top: 2rem;
-
-    right: 2rem;
-
-    font-size: 2rem;
-
-}
-
-
-
-.viewer-prev {
-
-    left: 2rem;
-
-}
-
-
-
-.viewer-next {
-
-    right: 2rem;
-
-}
-
-
-
-.viewer-prev:hover,
-.viewer-next:hover,
-.viewer-close:hover {
-
-    color: #ffffff;
-
-}
-
-
-/* ==========================================
-   PRIVATE INQUIRY
-
-   Revealed only after the visitor has had
-   time to observe the work.
-========================================== */
-
-.viewer-inquiry {
-
-    margin-top: var(--space-xl);
-
-    opacity: 0;
-
-    transform: translateY(.5rem);
-
-    transition:
-
-        opacity 600ms ease,
-
-        transform 600ms ease;
-}
-
-.viewer-inquiry.visible {
-
-    opacity: 1;
-
-    transform: translateY(0);
-
-}
-
-.viewer-inquiry .text-link {
-
-    color:
-        rgba(255, 255, 255, .85);
-
-    border-color:
-        rgba(255, 255, 255, .45);
-
-}
-
-
-.viewer-inquiry .text-link:hover {
-
-    color: var(--accent);
-
-}
-
-
-
-/* =====================================================
-   CARD INQUIRY
-===================================================== */
-
-.artwork-card .viewer-inquiry {
-
-    display: none;
-
-}
-
-
-/* =====================================================
-   ATELIER
-
-   Behind every finished work is a place of patience,
-   observation, and quiet descipline.
-
-   This section offers a glimpse into the enviroment
-   where the exhibition begins.
-
-   It is not a biography.
-   It is an Atmosphere.
-
-===================================================== */
-
-
-.atelier {
-
-    background-color: var(--surface-alt);
-
-    border-block: 1px solid var(--border);
-
-}
-
-
-/* ==========================================
-   ATELIER IMAGE
-========================================== */
-
-.atelier figure {
-
-    overflow: hidden;
-
-    background: var(--surface);
-
-}
-
-
-
-.atelier img {
-
-    display: block;
-
-    width: 100%;
-
-    aspect-ratio: 4 / 5;
-
-    object-fit: cover;
-
-    transition:
-
-        transform 1200ms ease;
-
-}
-
-/*
-
-    The studio feels alive,
-    but never aniated.
-*/
-
-.atelier:hover img {
-
-    transform: scale(1.02);
-}
-
-/* ==========================================
-   ATELIER TEXT
-========================================== */
-
-.atelier .eyebrow {
-
-    margin-bottom: var(--space-sm);
-
-}
-
-
-
-.atelier h2 {
-
-    margin-bottom: var(--space-md);
-
-}
-
-
-
-.atelier p {
-
-    color: var(--text-light);
-
-    max-width: 42rem;
-
-}
-
-
-
-
-
-
-
-/* =====================================================
-   PRACTICE
-
-   Every finished work resets upon years of observation,
-   repetition, and discipline.
-
-   These are not services.
-
-   They are the foundations of the atailer.
-===================================================== */
-
-
-/* ==========================================
-   DISCIPLINES
-========================================== */
-
-.practice-list {
-
-    display: grid;
-
-    grid-template-columns:
-
-        repeat(4, 1fr);
-
-    gap: clamp(
-        1.5rem,
-        3vw,
-        3rem
-    );
-
-}
-
-
-
-.practice-list li {
-
-    padding:
-    var(--space-md)
-    0;
-
-
-    border-top:
-
-        1px solid var(--border);
-
-    font-family:
-
-        var(--font-heading);
-
-    font-size:
-    clamp(
-        1.5rem,
-        2vw,
-        2rem
-        );
-
-    color:
-
-        var(--heading);
-
-        transition:
-            color var(--transition),
-            padding-left var(--transition);
-
-}
-
-/*
-    The discipline quietly responds
-    to attention.
-
-*/
-
-.practice-list li:hover {
-
-    color: var(--accent);
-
-    padding-left: .5rem;
-
-}
-
-
-
-
-
-/* =====================================================
-   JOURNAL
-===================================================== */
-
-
-.journal-grid {
-
-    display:grid;
-
-    grid-template-columns:
-
-        repeat(3,1fr);
-
-    gap:3rem;
-
-}
-
-
-
-.journal-grid article {
-
-    border-top:
-
-        1px solid var(--border);
-
-    padding-top:2rem;
-
-}
-
-
-
-
-/* =====================================================
-   INQUIRY FORM
-
-   Every conversation begins with a genuine intrest.
-
-   The form is intentioanally quiet, allowing the
-   visitor's words to become the primary focus.
-
-   Like the exhibition itself, nothing competes
-   for attention.
-
-   The atailer listens before it speaks.
-===================================================== */
-
-
-/* ==========================================
-   FORM LAYOUT
-========================================== */
-
-
-.contact-form {
-
-    width: min(
-        100%,
-        760px
-    );
-
-    display: grid;
-
-    gap: var(--space-lg);
-
-}
-
-/* ==========================================
-   FORM GROUP
-========================================== */
-
-
-.form-group {
-
-    display: grid;
-
-    gap: .75rem;
-}
-
-
-/* ==========================================
-   LABELS
-========================================== */
-
-.form-group label {
-
-    font-size: var(--fs-xs);
-
-    letter-spacing: .18em;
-
-    text-transform: uppercase;
-
-    color: var(--text-light);
-}
-
-
-
-/* ==========================================
-   FORM ROWS
-========================================== */
-
-.form-row {
-
-    display: grid;
-
-    grid-template-columns:
-
-        repeat(2, minmax(0, 1fr));
-
-    gap: var(--space-md);
-}
-
-
-/* ==========================================
-   INPUTS
-========================================== */
-
-.contact-form input,
-.contact-form textarea,
-.contact-form select {
-
-    width: 100%;
-
-    background: transparent;
-
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    background: none;
     border: none;
-
-    border-bottom:
-
-        1px solid var(--border);
-
-    padding:
-
-        .9rem 0;
-
-        color: var(--text);
-
-        transition:
-
-        border-color var(--transition);
-
-
-}
-
-
-.contact-form textarea {
-
-    resize: vertical;
-
-    min-height: 180px;
-
-}
-
-
-/* ==========================================
-   PLACEHOLDERS
-========================================== */
-
-.contact-form ::placeholder {
-
-    color: var(--text-light);
-
-    opacity: .65;
-
-}
-
-
-
-/* ==========================================
-   FOCUS
-========================================== */
-
-.contact-form input:focus,
-.contact-form textarea:focus,
-.contact-form select:focus {
-
-    outline: none;
-
-    border-color: var(--accent);
-}
-
-
-/* ==========================================
-   SUBMIT
-========================================== */
-
-.contact-submit {
-
-    width: fit-content;
-
-    padding:
-        1rem
-        2rem;
-
-    border:
-
-        1px solid var(--heading);
-
-    background: transparent;
-
-    color: var(--heading);
-
+    color: inherit;
+    font: inherit;
     cursor: pointer;
+  }
 
-    transition:
+  ul {
+    list-style: none;
+  }
 
-        background var(--transition),
+  .container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
 
-        color var(--transition),
-
-        border-color var(--transition);
-}
-
-
-.contact-submit:hover {
-
-    background: var(--heading);
-
-    color: var(--bg);
-}
-
-.contact-form input[readonly]{
-
-    color:var(--accent);
-
-    cursor:default;
-
-}
-
-/* =====================================================
-   FOOTER
-
-   The final signature.
-
-   A quiet acknoladgement that evvery detail has
-   been considered.
-
-   The exhibition ends here.
-
-   Nothing asks for attention.
-
-   Nothing competes with the work.
-
-
-   A craftman's signature remains.
-===================================================== */
-
-
-/* ==========================================
-   FOOTER
-========================================== */
-
-.site-footer {
-
-    border-top: 1px solid var(--border);
-}
-
-.footer-main {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: .75rem;
-}
-
-/* ==========================================
-   DIVIDER
-========================================== */
-
-.footer hr {
-
-    border: none;
-
-    border-top:
-
-        1px solid var(--border);
-
-}
-
-/* ==========================================
-   CONTENT
-========================================== */
-
-.footer-content {
-
-    display: flex;
-
-    flex-direction: column;
-
+  /* ==========================================================================
+     3. ESOTERIC TYPOGRAPHY & SACRED GEOMETRY ACCENTS
+     ========================================================================== */
+  .eyebrow {
+    display: inline-flex;
     align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 1.1rem;
+  }
 
-    text-align: center;
+  /* Subtle Hermetic star/point before every section eyebrow */
+  .eyebrow::before {
+    content: "✦";
+    font-size: 0.65rem;
+    color: var(--accent-rubedo);
+  }
 
-    gap: var(--space-sm);
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+  }
 
-    padding:
+  .section-header {
+    max-width: 660px;
+    margin-bottom: clamp(3rem, 6vw, 4.75rem);
+  }
 
-        var(--space-xl)
-        0;
+  .section-header h2 {
+    font-size: clamp(2.35rem, 4.5vw, 3.65rem);
+  }
 
-}
+  /* Editorial Link with Gilded Underline */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-strong);
+    transition: color 0.35s ease, border-color 0.35s ease, gap 0.35s var(--ease-esoteric);
+  }
 
+  .text-link:hover {
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    gap: 1.05rem;
+  }
 
-  /* Inner Layout */
+  /* ==========================================================================
+     4. HEADER NAVIGATION (SANCTUM THRESHOLD)
+     ========================================================================== */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: color-mix(in srgb, var(--bg-primary) 90%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 5.25rem;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Subtle Sol/Quintessence glyph beside the studio name */
+  .logo::before {
+    content: "☉";
+    color: var(--accent-gold);
+    font-size: 1.15rem;
+    font-weight: 300;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.75rem;
+  }
+
+  .nav-links a,
+  .nav-dropdown-toggle {
+    font-size: 0.74rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-dropdown-toggle:hover {
+    color: var(--accent-gold);
+  }
+
+  /* Dropdown Folio */
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 1.35rem);
+    left: -1rem;
+    min-width: 230px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    padding: 0.65rem 0;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav-dropdown-menu[hidden] {
+    display: none;
+  }
+
+  .nav-dropdown-menu a {
+    display: block;
+    padding: 0.6rem 1.35rem;
+    font-size: 0.72rem;
+  }
+
+  /* Theme & Mobile Toggles */
+  .navigation-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .theme-toggle {
+    width: 2.35rem;
+    height: 2.35rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    transition: border-color 0.35s ease, color 0.35s ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  .theme-icon svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    fill: none;
+  }
+
+  .sun-icon { display: none; }
+  [data-theme="dark"] .sun-icon,
+  body.dark-mode .sun-icon { display: block; }
+  [data-theme="dark"] .moon-icon,
+  body.dark-mode .moon-icon { display: none; }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  /* ==========================================================================
+     5. ARRIVAL & FEATURED ALCHEMICAL PLATE
+     ========================================================================== */
+  .arrival {
+    padding-block: clamp(4.5rem, 8vw, 7.5rem) var(--section-space);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .arrival-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: clamp(3rem, 6vw, 6.5rem);
+    align-items: center;
+  }
+
+  .arrival-content h1 {
+    font-size: clamp(3.35rem, 6.2vw, 5.4rem);
+    font-weight: 300;
+    line-height: 0.96;
+  }
+
+  /* Transform the <hr> inside <h1> into an Alchemical Sol Divider */
+  .arrival-content h1 hr {
+    border: none;
+    height: 1.5rem;
+    margin-block: 1.25rem 0.9rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .arrival-content h1 hr::before {
+    content: "";
+    width: 7rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent-gold), transparent);
+  }
+
+  .arrival-content h1 hr::after {
+    content: "☿";
+    position: absolute;
+    left: 7.5rem;
+    font-size: 0.95rem;
+    color: var(--accent-gold);
+  }
+
+  .arrival-content h1 span {
+    display: block;
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    font-style: italic;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  .arrival-content .intro {
+    margin-block: 1.85rem 2.4rem;
+    max-width: 44ch;
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  /* Featured Artwork: Copperplate Grimoire Frame */
+  .featured-piece {
+    position: relative;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-strong);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    /* Double inner hairline rule like an engraved frontispiece */
+    outline: 1px solid var(--border);
+    outline-offset: -8px;
+  }
+
+  /* Corner registration crosshairs */
+  .featured-piece::before,
+  .featured-piece::after {
+    content: "+";
+    position: absolute;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    line-height: 1;
+  }
+
+  .featured-piece::before { top: 0.45rem; left: 0.55rem; }
+  .featured-piece::after { bottom: 0.45rem; right: 0.55rem; }
+
+  .featured-piece .artwork-image {
+    background-color: #060505;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 1.85rem;
+  }
+
+  .featured-piece .artwork-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease-esoteric);
+  }
+
+  .featured-piece:hover .artwork-image img {
+    transform: scale(1.03);
+  }
+
+  .catalog-number {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 0.35rem;
+  }
+
+  .artwork-details h2 {
+    font-size: 2.1rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .artwork-meta,
+  .dimensions {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .artwork-meta span + span::before {
+    content: " · ";
+    color: var(--accent-gold);
+  }
+
+  .artist-statement {
+    margin-block: 1.5rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .artist-statement h3 {
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .artist-statement p {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  /* ==========================================================================
+     6. COLLECTION GALLERY (FOLIO PLATES)
+     ========================================================================== */
+  .collection {
+    padding-block: var(--section-space);
+  }
+
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: clamp(2.75rem, 4.5vw, 4.25rem) clamp(1.75rem, 3vw, 2.75rem);
+    counter-reset: plate-counter;
+  }
+
+  .collection-grid article,
+  .collection-grid .artwork-card {
+    counter-increment: plate-counter;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+  }
+
+  /* Automatic Roman Numeral Plate Index above each artwork */
+  .collection-grid article::before,
+  .collection-grid .artwork-card::before {
+    content: "TABULA " counter(plate-counter, upper-roman);
+    font-size: 0.64rem;
+    letter-spacing: 0.24em;
+    color: var(--text-muted);
+    margin-bottom: 0.65rem;
+    transition: color 0.35s ease;
+  }
+
+  .collection-grid article:hover::before,
+  .collection-grid .artwork-card:hover::before {
+    color: var(--accent-gold);
+  }
+
+  .collection-grid img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    padding: 0.4rem;
+    margin-bottom: 1.2rem;
+    transition: border-color 0.5s ease, transform 1s var(--ease-esoteric);
+  }
+
+  .collection-grid article:hover img,
+  .collection-grid .artwork-card:hover img {
+    border-color: var(--accent-gold);
+    transform: translateY(-4px);
+  }
+
+  .collection-grid h3 {
+    font-size: 1.55rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .collection-grid p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  /* ==========================================================================
+     7. THE ATELIER, FOUR ELEMENTS (PRACTICE) & CODEX (JOURNAL)
+     ========================================================================== */
+  .atelier {
+    padding-block: var(--section-space);
+    background-color: var(--bg-secondary);
+    border-block: 1px solid var(--border);
+  }
+
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+
+  .split-layout figure {
+    position: relative;
+    padding: 0.65rem;
+    border: 1px solid var(--border-strong);
+  }
+
+  .split-layout figure img {
+    filter: contrast(1.06) sepia(0.08);
+  }
+
+  .split-layout h2 {
+    font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .split-layout p:last-child {
+    color: var(--text-secondary);
+    max-width: 48ch;
+  }
+
+  /* Practice: Styled as the Four Classical Elements */
+  .practice {
+    padding-block: clamp(4.5rem, 8vw, 6.5rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .practice-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .practice-list li {
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--border);
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: background-color 0.4s ease;
+  }
+
+  .practice-list li:last-child {
+    border-right: none;
+  }
+
+  .practice-list li:hover {
+    background-color: var(--bg-secondary);
+  }
+
+  .practice-list li::before {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    color: var(--accent-gold);
+  }
+
+  /* Classical Alchemical Elemental Glyphs: Fire, Water, Earth, Air */
+  .practice-list li:nth-child(1)::before { content: "🜂  I"; }
+  .practice-list li:nth-child(2)::before { content: "🜄  II"; }
+  .practice-list li:nth-child(3)::before { content: "🜃  III"; }
+  .practice-list li:nth-child(4)::before { content: "🜁  IV"; }
+
+  /* Journal: Illuminated Tractates */
+  .journal {
+    padding-block: var(--section-space);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    counter-reset: tractate;
+  }
+
+  .journal-grid article {
+    counter-increment: tractate;
+    padding: 2rem 1.75rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .journal-grid article::before {
+    content: "TRACTATUS " counter(tractate, upper-roman);
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    color: var(--accent-rubedo);
+    margin-bottom: 0.85rem;
+  }
+
+  .journal-grid h3 {
+    font-size: 1.7rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .journal-grid p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  /* ==========================================================================
+     8. LIGHTBOX EXHIBITION VIEWER (CHAMBER OF CONTEMPLATION)
+     ========================================================================== */
+  .exhibition-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: var(--viewer-backdrop);
+    color: #e8e2d6;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s var(--ease-esoteric), visibility 0.45s ease;
+  }
+
+  .exhibition-viewer[aria-hidden="false"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .viewer-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 2rem;
+    line-height: 1;
+    color: #9c9488;
+    transition: color 0.3s ease;
+  }
+
+  .viewer-prev,
+  .viewer-next {
+    font-size: 1.5rem;
+    padding: 1rem;
+    color: #9c9488;
+    transition: color 0.3s ease;
+  }
+
+  .viewer-close:hover,
+  .viewer-prev:hover,
+  .viewer-next:hover {
+    color: #c8a256;
+  }
+
+  .viewer-artwork {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  .viewer-artwork img {
+    max-height: 78vh;
+    width: auto;
+    margin-inline: auto;
+    border: 1px solid rgba(200, 162, 86, 0.3);
+    padding: 0.5rem;
+    background: #050404;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+  }
+
+  .viewer-title {
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .viewer-medium {
+    font-size: 0.76rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c8a256;
+    margin-bottom: 1.5rem;
+  }
+
+  .viewer-description {
+    color: #b5ada0;
+    font-size: 0.96rem;
+    margin-bottom: 2rem;
+  }
+
+  .viewer-inquiry {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+  }
+
+  /* ==========================================================================
+     9. INQUIRY & COLOPHON FOOTER
+     ========================================================================== */
+  .inquiry {
+    padding-block: var(--section-space);
+  }
+
+  .inquiry .section-header {
+    max-width: 760px;
+  }
+
+  .contact-form {
+    max-width: 760px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2.1rem;
+  }
+
+  .form-group label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.65rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-strong);
+    padding: 0.75rem 0;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    border-radius: 0;
+    transition: border-color 0.35s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-bottom-color: var(--accent-gold);
+  }
+
+  .form-group input[readonly] {
+    color: var(--accent-gold);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-style: italic;
+  }
+
+  .contact-submit {
+    padding: 1.05rem 2.75rem;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  .contact-submit:hover {
+    background-color: var(--accent-gold);
+    color: #0a0908;
+  }
+
+  /* Footer: Printer's Colophon */
+  .site-footer {
+    border-top: 1px solid var(--border-strong);
+    padding-block: 4.5rem;
+    background-color: var(--bg-secondary);
+    position: relative;
+  }
+
+  /* Centered Hermetic Seal on the top border of the footer */
+  .site-footer::before {
+    content: "🜍";
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--bg-primary);
+    padding-inline: 1rem;
+    color: var(--accent-gold);
+    font-size: 0.95rem;
+  }
 
   .footer-inner {
-
-    max-width: 1200px;
-
-    margin: 0 auto;
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: flex-end;
-
-    gap: 40px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr auto;
+    gap: 2.5rem;
+    align-items: start;
   }
 
-
-  /* Left */
-
-  .footer-left {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .footer-kicker {
-
-    font-size: 12px;
-
+  .footer-logo {
+    font-size: 1.65rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-
-    letter-spacing: 2px;
-
-    color: var(--accent);
-
-    opacity: 0.8;
+    margin-bottom: 0.5rem;
   }
 
-/* ==========================================
-   LOGO
-========================================== */
+  .footer-copy,
+  .footer-signature {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
 
-.footer-logo {
-
-    font-family:
-
-        var(--font-heading);
-
-    font-size:
-
-        2rem;
-
-    font-weight: 500;
-
-}
-
-.footer-copy {
-
-    color: var(--text-light);
-}
-
-.footer-contact {
-
+  .footer-contact {
     display: flex;
-
     flex-direction: column;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+  }
 
-    gap: .5rem;
-}
+  .footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+  }
 
-/* ==========================================
-   INVITATION
-========================================== */
+  .footer-contact a:hover {
+    color: var(--accent-gold);
+  }
 
-.footer-cta {
-
-    color: var(--text-light);
-
-    max-width: 22rem;
-
-}
-
-
-
-
-/* ==========================================
-   CONTACT
-========================================== */
-
-.footer-email {
-
-    color: var(--heading);
-
-    transition:
-
-        color var(--transition);
-
-}
-
-
-
-.footer-email:hover,
-.footer-social:hover  {
-
-    color: var(--accent);
-
-}
-
-.footer-email,
-.footer-social {
-
-    color: var(--heading);
-}
-
-
-
-/* ==========================================
-   SOCIAL
-========================================== */
-
-.footer-social {
-
-    margin-top: var(--space-sm);
-
-}
-
-
-
-.footer-social a {
-
-    color: var(--text-light);
-
-    transition:
-
-        color var(--transition);
-
-}
-
-
-
-.footer-social a:hover {
-
-    color: var(--accent);
-
-}
-
-
-/* ==========================================
-   SIGNATURE
-========================================== */
-
-.footer-signature {
-
+  .footer-signature {
     text-align: right;
-
-    font-size:
-
-        .7rem;
-
-    letter-spacing:
-
-        .18rem;
-
-    text-transform:
-
-        uppercase;
-
-    color:
-
-        var(--text-light);
-
-    opacity: .75;
-
-}
-
-.footer-signature p {
-
-    font-size: inherit;
-
-    color: inherit;
-
-    line-height: 1.6;
-}
-
-
-.engineering {
-
-        margin-bottom: .25rem;
-}
-
-
-
-
-/* =====================================================
-   SCROLL REVEAL
-===================================================== */
-
-.reveal {
-
-    opacity: 0;
-
-    transform: translateY(24px);
-
-    transition: opacity 800ms ease,
-                transform 800ms ease;
-}
-
-
-.reveal.visible {
-
-    opacity: 1;
-
-    transform: translateY(0);
-}
-
-
-
-/* =====================================================
-   FOCUS
-===================================================== */
-
-:focus-visible {
-
-    outline:
-        2px solid var(--accent);
-
-    outline-offset: 4px;
-}
-
-/* =====================================================
-   RESPONSIVE DESIGN
-
-   The exhibition adapts to its enviroment
-   without compromising its character.
-
-   As space becomes more intimate, the layout
-   simplifies, typography breathes, and the
-   visitors attention remains focused on the work.
-
-   Nothing is removed.
-
-   Everything is reconsidedred.
-===================================================== */
-
-
-/* ==========================================
-   TABLETS
-========================================== */
-
-@media(max-width:900px){
-
-
-    /* ------------------------------
-       Navigation
-    ------------------------------ */
-
-    .nav-links {
-
-        position: absolute;
-
-        top: 90px;
-        left: 0;
-        right: 0;
-
-        display: flex;
-
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 0;
-
-        padding: 1.5rem
-                 1.5rem
-                 2rem;
-
-        background: color-mix(
-            in srgb,
-            var(--bg) 96%,
-            transparent
-        );
-
-        backdrop-filter: blur(18px);
-
-        border-bottom: 1px solid var(--border);
-
-        opacity: 0;
-
-        visibility: hidden;
-
-        pointer-events: none;
-
-        transform: translateY(-10px);
-
-        transition:
-            opacity var(--transition),
-            visibility var(--transition),
-            transform var(--transition);
-
-    }
-
-    .nav-links.open {
-
-        opacity: 1;
-
-        visibility: visible;
-
-        pointer-events: auto;
-
-        transform: translateY(0);
-    }
-
-    .nav-links li {
-
-        width: 100%;
-    }
-
-    .nav-links a {
-
-        display: block;
-
-        padding: .8rem 0;
-    }
-
-    .nav-links a::after {
-
-        display: none;
-    }
-
-    .menu-toggle {
-
-        display:block;
-
-    }
-
-
-    /* ------------------------------
-       Layout
-    ------------------------------ */
-
-    .arrival-layout {
-
-        grid-template-columns: 1fr;
-
-        gap: var(--space-lg);
-
-        max-width: 48rem;
-    }
-
-
-    .featured-piece,
-    .split-layout {
-
-        grid-template-columns: 1fr;
-
-        gap: var(--space-lg);
-
-    }
-
-
-
-    .collection-grid {
-
-        grid-template-columns:
-
-            repeat(2, 1fr);
-
-    }
-
-
-
-    .artwork-card {
-
-        grid-column:auto;
-
-    }
-
-
-
-    .practice-list {
-
-        grid-template-columns:
-
-            repeat(2, 1fr);
-
-    }
-
-
-
-    .journal-grid {
-
-        grid-template-columns:1fr;
-
-    }
-
-    .form-row {
-
-        grid-template-columns: 1fr;
-
-    }
-
-    /* ------------------------------
-       Viewer
-    ------------------------------ */
-
-    .viewer-prev,
-    .viewer-next {
-
-        display: none;
-    }
-
-}
-
-.footer-inner {
-
-    grid-template-columns: 1fr 1fr;
-}
-
-
-.footer-signature {
-
-    grid-column: 1 / -1;
-
-    text-align: left;
-}
-/* ==========================================
-   MOBILE DEVICES
-========================================== */
-
-@media(max-width: 640px){
-
-
-    section {
-
-        padding:
-
-            var(--space-lg)
-            0;
-
-    }
-
-    .arrival {
-
-        padding-block: 7rem 4rem;
-
-    }
-
-    .inquiry {
-
-        padding-block: calc(var(--space-xl) * 1.15);
-
-    }
-
-
-    .container {
-
-        width:
-
-        min(
-            calc(100% - 2rem),
-            var(--container)
-        );
-
-    }
-
-    .navigation {
-
-        min-height: 76px;
-
-    }
-
-
-    .nav-links {
-
-        top: 76px;
-
-    }
-
-
-    /* ------------------------------
-       Typography
-    ------------------------------ */
-
-    h1 {
-
-        font-size:
-
-            clamp(
-                3rem,
-                12vw,
-                4.5rem
-            );
-
-    }
-
-    h2 {
-
-        font-size:
-
-            clamp(
-                2rem,
-                7vw,
-                3rem
-            );
-
-    }
-
-    h3 {
-
-        font-size: 1.5rem;
-
-    }
-
-
-
-    .eyebrow {
-
-        letter-spacing: .22em;
-
-    }
-
-
-
-    /* ------------------------------
-       Collection
-    ------------------------------ */
-
-    .collection-grid {
-
-        grid-template-columns: 1fr;
-
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* ==========================================================================
+     10. RESPONSIVE BREAKPOINTS
+     ========================================================================== */
+  @media (max-width: 960px) {
+    .arrival-layout,
+    .split-layout,
+    .viewer-artwork {
+      grid-template-columns: 1fr;
     }
 
     .practice-list {
-
-        grid-template-columns: 1fr;
-
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .form-row {
-
-        grid-template-columns: 1fr;
-
+    .practice-list li:nth-child(2) {
+      border-right: none;
     }
 
+    .practice-list li:nth-child(1),
+    .practice-list li:nth-child(2) {
+      border-bottom: 1px solid var(--border);
+    }
 
-
-
-    /* ------------------------------
-       Footer
-    ------------------------------ */
-
+    .journal-grid,
     .footer-inner {
-
-        grid-template-columns: 1fr;
-
-        gap: var(--space-md);
-
+      grid-template-columns: 1fr;
     }
 
     .footer-signature {
+      text-align: left;
+    }
+  }
 
-        grid-column: auto;
-
+  @media (max-width: 720px) {
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
     }
 
-    .viewer-artwork {
-
-        max-height: calc(100vh - 3rem);
-
+    .menu-icon span {
+      display: block;
+      width: 20px;
+      height: 1px;
+      background-color: var(--text-primary);
+      margin: 4px auto;
     }
 
-    .viewer-artwork img {
-
-        width: auto;
-
-        max-width: 90vw;
-
-        max-height: 72vh;
-
-        margin-inline: auto;
-
-        object-fit: contain;
-
+    .nav-links {
+      position: fixed;
+      inset: 5.25rem 0 auto 0;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 2rem var(--gutter);
+      gap: 1.5rem;
+      display: none;
     }
 
-    .viewer-artwork figcaption {
-
-        margin-top: var(--space-md);
-
+    .nav-links.is-open,
+    .nav-links[data-open="true"] {
+      display: flex;
     }
 
-    .viewer-description {
-
-        font-size: .9rem;
-
+    .practice-list {
+      grid-template-columns: 1fr;
     }
 
-
-    .viewer-close {
-
-        top: 1rem;
-        right: 1rem;
-
+    .practice-list li {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
     }
 
-
-    .footer-content {
-
-        text-align: center;
-
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
     }
-
-}
-/* =====================================================
-   REDUCED MOTION
-===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-
-        scroll-behavior: auto;
-
-    }
-
-
-    *,
-    *::before,
-    *::after {
-
-        animation-duration: .01ms !important;
-
-        animation-iteration-count: 1 !important;
-
-        transition-duration: .01ms !important;
-
-        scroll-behavior: auto !important;
-
-    }
-
-
-    .reveal {
-
-        opacity: 1;
-
-        transform: none;
-
-    }
-
-}
-
-
-
-/* =====================================================
-   MOBILE EXHIBITION VIEWER
-===================================================== */
-
-
-@media (max-width: 640px) {
-
-    .exhibition-viewer {
-        padding: 1rem;
-        align-items: center;
-    }
-
-    .viewer-artwork {
-        width: auto;
-        max-width: 92vw;
-        max-height: 100%;
-        margin-inline: auto;
-    }
-
-    .viewer-artwork img {
-        width: auto;
-        max-width: 92vw;
-        max-height: 68vh;
-        object-fit: contain;
-
-        /* Important for touch interaction */
-        touch-action: pan-y;
-        user-select: none;
-        -webkit-user-select: none;
-        -webkit-user-drag: none;
-    }
-
-    .viewer-artwork figcaption {
-        margin-top: 1rem;
-        padding-inline: .5rem;
-    }
-
-    .viewer-title {
-        font-size: 1.5rem;
-    }
-
-    .viewer-medium {
-        font-size: .75rem;
-    }
-
-    .viewer-description {
-        font-size: .875rem;
-        line-height: 1.7;
-        max-width: 34rem;
-    }
-
-    .viewer-close {
-        top: .75rem;
-        right: .75rem;
-
-        width: 2.75rem;
-        height: 2.75rem;
-
-        font-size: 1.75rem;
-        z-index: 10;
-    }
-
-}
+  }
