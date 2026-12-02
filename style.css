@@ -2157,6 +2157,14 @@ html[data-theme="dark"] .theme-icon .moon-icon {
 ===================================================== */
 
 
+.atelier {
+
+    background-color: var(--surface-alt);
+
+    border-block: 1px solid var(--border);
+
+}
+
 
 /* ==========================================
    ATELIER IMAGE
