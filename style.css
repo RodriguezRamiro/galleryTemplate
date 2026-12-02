@@ -58,31 +58,31 @@
     /* Colors */
 
     /* Museum Wall */
-    --bg: #F2EBDD;
+    --bg: #EDEDE9;
 
     /* Soft Ivory */
-    --surface: #FAF6EE;
+    --surface: #F5F5F2;
 
     /* Aged Limestone */
-    --surface-alt: #E5D9C8;
+    --surface-alt: #E5E4DF;
 
     /* Deep Walnut Ink */
-    --text: #342B27;
+    --text: #57544F;
 
     /* Muted Graphite */
-    --text-light: #786B60;
+    --text-light: #858079;
 
     /* Dark Walnut */
-    --heading: #29211D;
+    --heading: #181716;
 
     /* Antique Bronze */
-    --accent: #A9855B;
+    --accent: #7C5C3E;
 
     /* Weathered Bronze */
     --accent-hover: #8D6B4D;
 
     /* Natural Frame */
-    --border: #D8CCBA;
+    --border: rgba(24, 23, 22, 0.14);
 
 
     /* ==========================================
