@@ -163,7 +163,7 @@
     0 10px 30px
     rgba(34,30,34,.08);
 
---shadow-gallery:
+    --shadow-gallery:
     0 20px 60px
     rgba(34,30,34,.10);
 
@@ -199,31 +199,31 @@
     ================================================*/
 
     /* Gallery Interior */
-    --bg: #1d1a20;
+    --bg: #0E0D0C;
 
     /* Charcoal Canvas */
-    --surface: #2a2431;
+    --surface: #1C1A18;
 
     /* Weathered Walnu */
-    --surface-alt: #3b3245;
+    --surface-alt: #151412;
 
     /* Soft Linen */
-    --text: #f3ede6;
+    --text: #A39E95;
 
     /* Aged Paper */
-    --text-light: #cfc4b9;
+    --text-light: #6E6961;
 
     /* Ivory */
-    --heading: #ffffff;
+    --heading: #ECEAE4;
 
     /* Antique Gold */
-    --accent: #d8b25c;
+    --accent: #C5A47E;
 
     /* Burnished Copper */
     --accent-hover: #bf8752;
 
     /* Dark Frame */
-    --border: #453a52;
+    --border: rgba(236, 234, 228, 0.12);
 
     /* ==========================================
        ELEVATION
