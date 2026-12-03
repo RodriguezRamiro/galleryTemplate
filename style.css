@@ -1013,7 +1013,8 @@
   @media (max-width: 960px) {
     .arrival-layout,
     .split-layout,
-    .viewer-artwork {
+    .viewer-artwork,
+    .archive-featured {
       grid-template-columns: 1fr;
     }
 
