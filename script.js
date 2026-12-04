@@ -299,8 +299,6 @@ const Gallery = {
 
     exhibitions: [],
 
-    current: 0,
-
     selectedExhibition: null,
 
     isExhibitionView: false,
