@@ -303,11 +303,17 @@ const Gallery = {
 
     isExhibitionView: false,
 
+    // Supabase returns published records only. The fallback catalog has
+    // no published flag, so only an explicit false value is excluded here.
+
     get published() {
         return this.artworks.filter(
-            artwork => artwork.catalog !== "000"
+            artwork => artwork.catalog !== "000" && this.artworks.published !== false
         );
     },
+
+    // The landing page leads with the newest published work. A selected
+    // exhibition instead leads with that exhibition's newest work.
 
     get latest() {
 
@@ -318,38 +324,36 @@ const Gallery = {
 
 
         // The default landing page uses the newest published artwork.
-        return [...this.published].sort(
-            (a,b) => b.sort_order - a.sort_order
-        )[0] || null;
+        return this.sortedArtworks(this.published)[0] || null;
 
     },
 
 
     get collection() {
-
-        if (this.isExhibitionView) {
-
-                return this.exhibitionArtworks;
-        }
-
-        return [...this.published].sort(
-            (a, b) => b.sort_order - a.sort_order);
+        return this.isExhibitionView
+            ? this.exhibitionArtworks
+            : this.sortedArtworks(this.published);
     },
 
     get exhibitionArtworks() {
-
         if (!this.selectedExhibition) {
             return [];
         }
 
-        return this.published
-            .filter(artwork =>
+        return this.sortedArtworks(
+            this.published.filter(artwork =>
                 artwork.exhibition_id === this.selectedExhibition.id
-                )
-                .sort((a, b) => a.sort_order - b.sort_order);
-    }
+            )
+        );
+    },
 
+    sortedArtworks(artworks) {
+        return [...artworks].sort((a, b) =>
+            Number(b.sort_order ?? 0) - Number(a.sort_order ?? 0)
+        );
+    }
 };
+
 
 
 /* =====================================================
