@@ -362,7 +362,8 @@ const Gallery = {
 
 function renderFeaturedArtwork() {
 
-    const featured = document.querySelector("#featured-artwork");
+    const featured = UI.featuredArtwork;
+
     const artwork = Gallery.latest;
 
     if (!featured || !artwork) {
