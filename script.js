@@ -135,7 +135,7 @@ const SupabaseGallery = {
                 featured
                 `)
                 .eq("published", true)
-                .order("sort_order", { ascending: true });
+                .order("sort_order", { ascending: false });
 
                 if (error) {
                     console.log("supabase artwork load failed:", error);
@@ -151,7 +151,7 @@ const SupabaseGallery = {
                     title: artwork.title,
                     image: artwork.image_url,
                     medium: artwork.medium,
-                    year: String(artwork.year),
+                    year: artwork.year == null ? "" : String(artwork.year),
                     dimensions: artwork.dimensions,
                     description: artwork.description,
                     purchaseUrl: artwork.purchase_url,
