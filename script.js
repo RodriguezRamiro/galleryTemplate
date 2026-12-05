@@ -710,6 +710,65 @@ const Motion = {
 
 };
 
+
+/* =====================================================
+   THEME SYSTEM
+
+   Handles persistent visitor theme preference.
+===================================================== */
+
+function initializeTheme() {
+
+    const savedTheme = localStorage.getItem(Preferences.themeKey);
+    const theme = savedTheme === "dark" || savedTheme === "light"
+        ? savedTheme
+        : "light";
+
+    applyTheme(theme);
+    UI.themeToggle?.addEventListener("click", toggleTheme);
+}
+
+
+function toggleTheme(){
+
+    const currentTheme =
+        UI.document.dataset.theme;
+
+    const nextTheme =
+        currentTheme === "dark"
+            ? "light"
+            : "dark";
+
+    applyTheme(nextTheme);
+
+    localStorage.setItem(
+        Preferences.themeKey,
+        nextTheme
+    );
+}
+
+
+function applyTheme(theme) {
+
+    UI.document.dataset.theme = theme;
+
+    if (!UI.themeToggle) {
+        return;
+    }
+
+    UI.themeToggle.setAttribute(
+        "aria-label",
+
+        theme === "dark"
+
+        ? "Switch to light mode"
+
+        : "Switch to dark mode"
+
+    );
+}
+
+
 /* =====================================================
    Collections Rendering
 ===================================================== */
