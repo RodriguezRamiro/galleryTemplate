@@ -1177,6 +1177,87 @@ const Exhibition = {
 };
 
 
+
+/* =====================================================
+   VIEWER INQUIRY
+===================================================== */
+
+function showViewerInquiry() {
+
+    if (!UI.viewerInquiry || !UI.viewer?.classList.contains("active")) {
+        return;
+    }
+
+    UI.viewerInquiry.classList.add("visible");
+}
+
+function hideViewerInquiry() {
+
+    if (!UI.viewerInquiry) {
+        return;
+    }
+
+    UI.viewerInquiry.classList.remove(
+        "visible"
+        );
+}
+
+
+/* =====================================================
+    Viewer Initializer
+
+    Binds artwork controls and keyboard navigation.
+===================================================== */
+
+function initializeViewer() {
+
+    if (!UI.viewer) return;
+
+    // Delegation supports the featured artwork and cards rendered after
+    // Supabase data arrives, without adding a listener per card.
+    document.addEventListener("click", event => {
+
+        const trigger = event.target.closest?.(
+            ".artwork-entry .observe-work, .artwork-entry img"
+        );
+        if (!trigger) return;
+
+        const artworkElement = trigger.closest(".artwork-entry");
+        if (!artworkElement) return;
+
+        const artworkId = artworkElement.dataset.artworkId;
+        const catalog = artworkElement.dataset.catalog;
+        const index = Gallery.collection.findIndex(artwork =>
+            (artworkId && artwork.id === artworkId) ||
+            (!artworkId && artwork.catalog === catalog)
+        );
+
+        if (index === -1) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        Exhibition.open(index);
+    });
+
+    UI.viewerClose?.addEventListener("click", () => Exhibition.close());
+    UI.viewerNext?.addEventListener("click", () => Exhibition.next());
+    UI.viewerPrev?.addEventListener("click", () => Exhibition.previous());
+
+    UI.viewer.addEventListener("click", event => {
+        if (event.target === UI.viewer) Exhibition.close();
+    });
+
+    document.addEventListener("keydown", handleViewerKeyboard);
+
+    UI.viewer.addEventListener("touchstart", handleViewerTouchStart, {
+        passive: true
+    });
+    UI.viewer.addEventListener("touchend", handleViewerTouchEnd, {
+        passive: true
+    });
+}
+
+
 /* =====================================================
    Collections Rendering
 ===================================================== */
