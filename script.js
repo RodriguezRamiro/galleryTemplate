@@ -534,6 +534,30 @@ function createArtworkCard(artwork) {
     return card;
 }
 
+
+/* =====================================================
+   COLLECTION RENDERING
+
+   The same collection grid displays the full gallery or
+   the artworks belonging to the selected exhibition.
+===================================================== */
+
+function renderCollection() {
+
+    const grid = UI.collectionGrid;
+    if (!grid) return;
+
+    const fragment = document.createDocumentFragment();
+
+    Gallery.collection.forEach(artwork => {
+        fragment.appendChild(createArtworkCard(artwork));
+    });
+
+    grid.replaceChildren(fragment);
+    initializeReveal();
+}
+
+
 /* =====================================================
    EXHIBITION NAVIGATION
 ===================================================== */
