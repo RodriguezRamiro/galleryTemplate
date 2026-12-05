@@ -308,7 +308,7 @@ const Gallery = {
 
     get published() {
         return this.artworks.filter(
-            artwork => artwork.catalog !== "000" && this.artworks.published !== false
+            artwork => artwork.catalog !== "000" && artwork.published !== false
         );
     },
 
@@ -490,7 +490,7 @@ function catalogToRoman(catalog){
         while (number >= value) {
 
             result += symbol;
-            catalog = number - value;
+            catalog = number -= value;
         }
     }
 
