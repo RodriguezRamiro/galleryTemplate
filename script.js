@@ -381,8 +381,8 @@ function renderFeaturedArtwork() {
     const image = featured.querySelector("img");
 
     if (image) {
-        image.src = artwork.image;
-        image.alt = `${artwork.title} - symbolic oil painting`;
+        image.src = artwork.image || "";
+        image.alt = `${artwork.title || "Artwork"} - symbolic oil painting`;
     }
 
     const catalog = featured.querySelector(".catalog-number");
