@@ -421,33 +421,30 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
     gap: clamp(2.75rem, 4.5vw, 4.25rem) clamp(1.75rem, 3vw, 2.75rem);
-    counter-reset: plate-counter;
+
   }
 
   .collection-grid article,
   .collection-grid .artwork-card {
-    counter-increment: plate-counter;
     position: relative;
     display: flex;
     flex-direction: column;
     cursor: pointer;
   }
 
-  /* Automatic Roman Numeral Plate Index above each artwork */
-  .collection-grid article::before,
-  .collection-grid .artwork-card::before {
-    content: "TABULA " counter(plate-counter, upper-roman);
-    font-size: 0.64rem;
-    letter-spacing: 0.24em;
-    color: var(--text-muted);
-    margin-bottom: 0.65rem;
-    transition: color 0.35s ease;
-  }
+/* TABULA INDEX — Catalog-Based Roman Numerals */
+.collection-grid .plate-index {
+  display: block;
+  font-size: 0.64rem;
+  letter-spacing: 0.24em;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+  transition: color 0.35s ease;
+}
 
-  .collection-grid article:hover::before,
-  .collection-grid .artwork-card:hover::before {
-    color: var(--accent-gold);
-  }
+.collection-grid article:hover .plate-index {
+  color: var(--accent-gold);
+}
 
   .collection-grid img {
     width: 100%;
