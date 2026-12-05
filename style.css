@@ -894,10 +894,9 @@
       display: none;
     }
 
-    .nav-links.is-open,
-    .nav-links[data-open="true"] {
+    .nav-links.open {
       display: flex;
-    }
+  }
 
     .practice-list {
       grid-template-columns: 1fr;
