@@ -424,7 +424,7 @@ function renderFeaturedArtwork() {
 
 
 /* =====================================================
-   EXHIBITION RENDERING
+   EXHIBITION INTRODUCTION
 ===================================================== */
 
 function renderCurrentExhibition() {
@@ -450,6 +450,89 @@ function renderCurrentExhibition() {
     }
 }
 
+
+
+/* =====================================================
+   SHARED ARTWORK CARD
+===================================================== */
+
+function createArtworkCard(artwork) {
+
+    const card = document.createElement("article");
+    card.className = "artwork-card artwork-entry";
+
+    card.dataset.artworkId = artwork.id || "";
+    card.dataset.catalog = artwork.catalog || "";
+    card.dataset.title = artwork.title || "";
+    card.dataset.medium = artwork.medium || "";
+    card.dataset.year = artwork.year || "";
+    card.dataset.dimensions = artwork.dimensions || "";
+    card.dataset.description = artwork.description || "";
+
+    const figure = document.createElement("figure");
+    const catalog = document.createElement("span");
+    catalog.className = "catalog-number";
+    catalog.textContent = artwork.catalog || "";
+
+    const image = document.createElement("img");
+    image.src = artwork.image || "";
+    image.alt = `${artwork.title || "Artwork"} - symbolic oil painting`;
+    image.loading = "lazy";
+
+    figure.append(catalog, image);
+
+    const caption = document.createElement("div");
+    caption.className = "artwork-caption";
+
+    const title = document.createElement("h3");
+    title.textContent = artwork.title || "";
+
+    const medium = document.createElement("p");
+    medium.className = "medium";
+    medium.textContent = artwork.medium || "";
+
+    const year = document.createElement("p");
+    year.className = "year";
+    year.textContent = artwork.year || "";
+
+    const dimensions = document.createElement("p");
+    dimensions.className = "dimensions";
+    dimensions.textContent = artwork.dimensions || "";
+
+    const actions = document.createElement("div");
+    actions.className = "artwork-actions";
+
+    const observe = document.createElement("button");
+    observe.type = "button";
+    observe.className = "text-link observe-work";
+    observe.textContent = "Observe →";
+
+    actions.appendChild(observe);
+
+    if (artwork.purchaseUrl) {
+        const purchase = document.createElement("a");
+        purchase.href = artwork.purchaseUrl;
+        purchase.className = "text-link purchase-link";
+        purchase.target = "_blank";
+        purchase.rel = "noopener noreferrer";
+        purchase.textContent = "Purchase →";
+        actions.appendChild(purchase);
+    }
+
+    const inquiry = document.createElement("div");
+    inquiry.className = "viewer-inquiry";
+
+    const inquiryLink = document.createElement("a");
+    inquiryLink.href = "#inquiry";
+    inquiryLink.className = "text-link inquiry-link";
+    inquiryLink.textContent = "Own This Piece";
+    inquiry.appendChild(inquiryLink);
+
+    caption.append(title, medium, year, dimensions, actions, inquiry);
+    card.append(figure, caption);
+
+    return card;
+}
 
 /* =====================================================
    EXHIBITION NAVIGATION
