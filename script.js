@@ -370,12 +370,13 @@ function renderFeaturedArtwork() {
         return;
     }
 
-    featured.dataset.catalog = artwork.catalog;
-    featured.dataset.title = artwork.title;
-    featured.dataset.medium = artwork.medium;
-    featured.dataset.year = artwork.year;
-    featured.dataset.dimensions = artwork.dimensions;
-    featured.dataset.description = artwork.description;
+    featured.dataset.artworkId = artwork.id || ""
+    featured.dataset.catalog = artwork.catalog || "";
+    featured.dataset.title = artwork.title || "";
+    featured.dataset.medium = artwork.medium || "";
+    featured.dataset.year = artwork.year || "";
+    featured.dataset.dimensions = artwork.dimensions || "";
+    featured.dataset.description = artwork.description || "";
 
     const image = featured.querySelector("img");
 
