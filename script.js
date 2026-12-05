@@ -580,7 +580,7 @@ function createArtworkCard(artwork) {
     inquiry.appendChild(inquiryLink);
 
     caption.append(title, medium, year, dimensions, actions, inquiry);
-    card.append(figure, caption);
+    card.append(plateIndex, figure, caption);
 
     return card;
 }
