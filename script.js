@@ -388,37 +388,37 @@ function renderFeaturedArtwork() {
     const catalog = featured.querySelector(".catalog-number");
 
     if (catalog) {
-        catalog.textContent = artwork.catalog;
+        catalog.textContent = artwork.catalog || "";
     }
 
-    const title = featured.querySelector("h2");
+    const title = featured.querySelector("#featured-title", "h2");
 
     if(title) {
-        title.textContent = artwork.title;
+        title.textContent = artwork.title || "";
     }
 
     const medium = featured.querySelector(".medium");
 
     if (medium) {
-        medium.textContent = artwork.medium;
+        medium.textContent = artwork.medium || "";
     }
 
     const year = featured.querySelector(".year");
 
     if (year) {
-        year.textContent = artwork.year;
+        year.textContent = artwork.year || "";
     }
 
     const dimensions = featured.querySelector(".dimensions");
 
     if (dimensions) {
-        dimensions.textContent = artwork.dimensions;
+        dimensions.textContent = artwork.dimensions || "";
     }
 
     const description = featured.querySelector(".artist-statement p");
 
     if (description) {
-        description.textContent = artwork.description;
+        description.textContent = artwork.description || "";
     }
 }
 
