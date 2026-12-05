@@ -1014,6 +1014,169 @@ function smoothScroll(event, anchor = event.currentTarget) {
 
 
 
+
+
+/* =====================================================
+   EXHIBITION VIEWER
+
+   Provides a quiet, immersive artwork viewer.
+
+   Supports:
+
+   • Opening artwork
+   • Closing artwork
+   • Previous / next navigation
+   • Keyboard navigation
+   • Focus restoration
+   • Scroll locking
+   • Adjacent image preloading
+
+===================================================== */
+
+
+const Exhibition = {
+
+    current: 0,
+    lastFocused: null,
+    inquiryTimer: null,
+
+    get artworks() {
+        return Gallery.collection;
+    },
+
+    open(index) {
+
+        const artworks = this.artworks;
+        if (!UI.viewer || !artworks.length) return;
+        if (index < 0 || index >= artworks.length) return;
+
+        this.current = index;
+        this.lastFocused = document.activeElement;
+
+        this.populate();
+        UI.body.classList.add("viewer-open");
+        UI.viewer.classList.add("active");
+        UI.viewer.setAttribute("aria-hidden", "false");
+        UI.body.style.overflow = "hidden";
+
+        this.updateInquiry();
+        this.preloadAdjacentImages();
+        this.startInquiryTimer();
+
+        requestAnimationFrame(() => UI.viewerClose?.focus());
+    },
+
+    close() {
+
+        if (!UI.viewer) return;
+
+        this.stopInquiryTimer();
+        UI.viewer.classList.remove("active");
+        UI.viewer.setAttribute("aria-hidden", "true");
+        UI.body.style.overflow = "";
+        UI.body.classList.remove("viewer-open");
+        hideViewerInquiry();
+
+        if (this.lastFocused?.focus) {
+            this.lastFocused.focus();
+        }
+
+        this.lastFocused = null;
+    },
+
+    next() {
+        const total = this.artworks.length;
+        if (!total) return;
+
+        this.current = (this.current + 1) % total;
+        this.refreshCurrentArtwork();
+    },
+
+    previous() {
+        const total = this.artworks.length;
+        if (!total) return;
+
+        this.current = (this.current - 1 + total) % total;
+        this.refreshCurrentArtwork();
+    },
+
+    refreshCurrentArtwork() {
+        this.populate();
+        this.updateInquiry();
+        this.preloadAdjacentImages();
+        this.startInquiryTimer();
+    },
+
+    populate() {
+
+        const artwork = this.artworks[this.current];
+        if (!artwork) return;
+
+        if (UI.viewerImage) {
+            UI.viewerImage.src = artwork.image || "";
+            UI.viewerImage.alt = `${artwork.title || "Artwork"} - symbolic oil painting`;
+        }
+
+        if (UI.viewerTitle) UI.viewerTitle.textContent = artwork.title || "";
+        if (UI.viewerMedium) {
+            UI.viewerMedium.textContent = [artwork.medium, artwork.year]
+                .filter(Boolean)
+                .join(" · ");
+        }
+        if (UI.viewerDescription) {
+            UI.viewerDescription.textContent = artwork.description || "";
+        }
+        if (UI.viewerPurchase) {
+            UI.viewerPurchase.href = artwork.purchaseUrl || "#";
+            UI.viewerPurchase.hidden = !artwork.purchaseUrl;
+        }
+
+        hideViewerInquiry();
+    },
+
+    updateInquiry() {
+        populateInquiryForm();
+    },
+
+    preloadAdjacentImages() {
+
+        const artworks = this.artworks;
+        const total = artworks.length;
+        if (total < 2) return;
+
+        const indices = new Set([
+            (this.current + 1) % total,
+            (this.current - 1 + total) % total
+        ]);
+
+        indices.forEach(index => {
+            const imageUrl = artworks[index]?.image;
+            if (!imageUrl) return;
+
+            const preload = new Image();
+            preload.src = imageUrl;
+        });
+    },
+
+    startInquiryTimer() {
+        this.stopInquiryTimer();
+        if (!UI.viewer?.classList.contains("active")) return;
+
+        this.inquiryTimer = window.setTimeout(() => {
+            showViewerInquiry();
+            this.inquiryTimer = null;
+        }, 30000);
+    },
+
+    stopInquiryTimer() {
+        if (this.inquiryTimer !== null) {
+            window.clearTimeout(this.inquiryTimer);
+            this.inquiryTimer = null;
+        }
+    }
+};
+
+
 /* =====================================================
    Collections Rendering
 ===================================================== */
