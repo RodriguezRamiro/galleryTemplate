@@ -770,6 +770,104 @@ function applyTheme(theme) {
 
 
 /* =====================================================
+   MOBILE NAVIGATION
+
+   Handles responsive navigation behavior.
+===================================================== */
+
+function initializeNavigation() {
+
+    if (!UI.menuToggle || !UI.navigation) return;
+
+    UI.menuToggle.addEventListener("click", toggleNavigation);
+
+    UI.navigation.addEventListener("click", event => {
+        if (event.target.closest("a")) {
+            closeNavigation();
+        }
+    });
+}
+
+function toggleNavigation() {
+
+    if (
+        !UI.menuToggle ||
+        !UI.navigation
+    ) {
+        return;
+    }
+
+    const expanded =
+
+    UI.menuToggle
+    .getAttribute("aria-expanded"
+      ) === "true";
+
+      const nextState = !expanded;
+
+    UI.menuToggle.setAttribute(
+        "aria-expanded",
+
+        String(nextState)
+
+        );
+
+    UI.menuToggle.setAttribute(
+        "aria-label",
+        nextState
+            ? "Close navigation menu"
+            : "Open navigation menu"
+    );
+
+    UI.menuToggle.classList.toggle(
+        "active",
+        nextState
+    );
+
+    UI.menuToggle.classList.toggle(
+        "open",
+        nextState
+    );
+
+    UI.navigation.classList.toggle(
+        "open",
+        nextState
+    );
+}
+
+function closeNavigation() {
+
+    if (
+        !UI.menuToggle ||
+        !UI.navigation
+    ) {
+        return;
+    }
+
+    UI.menuToggle.classList.remove(
+        "active",
+        "open"
+    );
+
+    UI.navigation.classList.remove(
+        "open"
+    );
+
+
+    UI.menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    UI.menuToggle.setAttribute(
+        "aria-label",
+        "Open navigation menu"
+    )
+}
+
+
+
+/* =====================================================
    Collections Rendering
 ===================================================== */
 
