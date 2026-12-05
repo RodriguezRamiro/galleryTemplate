@@ -1350,6 +1350,69 @@ function handleViewerKeyboard(event) {
 
 
 
+/* =====================================================
+   MOBILE SWIPE CONTROLS
+
+   Touch gestures remain active only while
+   the exhibition viewer is open.
+===================================================== */
+
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+function handleViewerTouchStart(event) {
+
+if (
+    !UI.viewer ||
+    !UI.viewer.classList.contains("active")
+) {
+    return;
+}
+
+        touchStartX = event.changedTouches[0].screenX;
+        touchStartY = event.changedTouches[0].screenY;
+}
+
+function handleViewerTouchEnd(event) {
+
+if (
+    !UI.viewer ||
+    !UI.viewer.classList.contains("active")
+) {
+    return;
+}
+
+const touchEndX = event.changedTouches[0].screenX;
+const touchEndY = event.changedTouches[0].screenY;
+
+const deltaX = touchEndX - touchStartX;
+const deltaY = touchEndY - touchStartY;
+
+const minimumSwipe = 50;
+
+    /* Ignoring most Vertical gestures */
+
+    if (
+        Math.abs(deltaX) < minimumSwipe ||
+        Math.abs(deltaX) < Math.abs(deltaY)
+    ) {
+
+        return;
+    }
+
+    // Swipe Left -> next artwork
+    if (deltaX < 0) {
+
+        Exhibition.next();
+    }
+   // Swipe right -> previous artwork
+     else {
+
+        Exhibition.previous()
+    }
+
+}
 
 /* =====================================================
    Collections Rendering
