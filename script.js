@@ -427,31 +427,27 @@ function renderFeaturedArtwork() {
    EXHIBITION RENDERING
 ===================================================== */
 
-function renderCurrentExhibition(exhibitions) {
+function renderCurrentExhibition() {
 
     const section = document.querySelector(".exhibition");
-
-    if(!section || !Gallery.selectedExhibition) {
-        return;
-
-    }
+    if (!section) return;
 
     const exhibition = Gallery.selectedExhibition;
+    section.hidden = !exhibition;
+
+    if (!exhibition) return;
 
     const title = section.querySelector("#exhibition-title");
+    const description = section.querySelector(
+        ".section-header > p:not(.eyebrow)"
+    );
 
-    const description = section.querySelector(".section-header > p:not(.eyebrow)");
-
-    if (title) {
-        title.textContent = exhibition.title;
-    }
+    if (title) title.textContent = exhibition.title || "";
 
     if (description) {
         description.textContent = exhibition.description || "";
         description.hidden = !exhibition.description;
     }
-
-
 }
 
 
