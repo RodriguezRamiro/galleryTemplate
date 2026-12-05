@@ -605,6 +605,7 @@ function renderExhibitionNavigation() {
 
     dropdown.appendChild(archiveItem);
 
+
 }
 
 function initializeExhibitionDropdown() {
@@ -687,6 +688,27 @@ function selectExhibitionFromURL() {
         Gallery.selectedExhibition
     );
 }
+
+/* =====================================================
+   USER PREFERENCES
+===================================================== */
+
+const Preferences = {
+
+    themeKey: "atelier-theme"
+};
+
+/* =====================================================
+   MOTION PREFERENCES
+===================================================== */
+
+const Motion = {
+
+    reduced: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches
+
+};
 
 /* =====================================================
    Collections Rendering
