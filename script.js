@@ -1259,6 +1259,99 @@ function initializeViewer() {
 
 
 /* =====================================================
+   KEYBOARD CONTROLS
+
+   Keyboard controls remain active only while
+   the exhibition viewer is open.
+===================================================== */
+
+function handleViewerKeyboard(event) {
+
+    if (
+        !UI.viewer ||
+        !UI.viewer.classList.contains("active")
+        ) {
+            return;
+        }
+
+    /* Focus Trap */
+
+    if (event.key === "Tab") {
+
+        const focusableElements = [...UI.viewer.querySelectorAll(
+            'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled])'
+        )].filter(element => element.getClientRects().length > 0);
+
+        if (!focusableElements.length) {
+            return;
+        }
+
+        const firstElement =
+            focusableElements[0];
+
+        const lastElement =
+            focusableElements[
+                focusableElements.length -1
+            ];
+
+        if (
+            event.shiftKey &&
+            document.activeElement === firstElement
+        ) {
+
+            event.preventDefault();
+
+            lastElement.focus();
+
+        } else if (
+            !event.shiftKey &&
+            document.activeElement === lastElement
+        ) {
+
+            event.preventDefault();
+
+            firstElement.focus();
+        }
+
+        return;
+    }
+
+    switch (event.key) {
+
+        case " ":
+            event.preventDefault();
+            break;
+
+        case "Escape":
+
+            event.preventDefault();
+
+            Exhibition.close();
+
+            break;
+
+        case "ArrowRight":
+
+            event.preventDefault();
+
+            Exhibition.next();
+
+            break;
+
+        case "ArrowLeft":
+
+            event.preventDefault();
+
+            Exhibition.previous();
+
+            break;
+    }
+}
+
+
+
+
+/* =====================================================
    Collections Rendering
 ===================================================== */
 
