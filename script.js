@@ -515,6 +515,11 @@ function createArtworkCard(artwork) {
     card.dataset.dimensions = artwork.dimensions || "";
     card.dataset.description = artwork.description || "";
 
+    const plateIndex = document.createElement("span");
+    plateIndex.className = "plate-index";
+    plateIndex.textContent =
+    `TABULA ${catalogToRoman(artwork.catalog)}`;
+
     const figure = document.createElement("figure");
     const catalog = document.createElement("span");
     catalog.className = "catalog-number";
