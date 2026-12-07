@@ -670,3 +670,25 @@ body.dark-mode .moon-icon {
 .archive-card-details .archive-exhibition-link {
     margin-top: auto;
 }
+
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+
+.site-footer {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0 2rem;
+    border-top: 1px solid var(--border);
+    background-color: var(--bg-secondary);
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+    gap: 3rem;
+    padding-bottom: 3.5rem;
+}
