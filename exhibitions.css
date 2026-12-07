@@ -389,3 +389,62 @@ body.dark-mode .moon-icon {
     display: none;
 
 }
+
+/* ==========================================================================
+   4. MOBILE NAVIGATION — RESPONSIVE DRAWER
+   ========================================================================== */
+
+   @media (max-width: 720px) {
+
+    .menu-toggle {
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        width: 2.25rem;
+        height: 2.25rem;
+
+    }
+
+    .menu-icon span {
+
+        display: block;
+
+        width: 20px;
+        height: 1px;
+
+        background-color: var(--text-primary);
+
+        margin: 4px auto;
+
+    }
+
+    .nav-links {
+
+        position: fixed;
+
+        inset: 5.25rem 0 auto 0;
+
+        background-color: var(--bg-primary);
+
+        border-bottom: 1px solid var(--border);
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 2rem var(--gutter);
+
+        gap: 1.5rem;
+
+        display: none;
+
+    }
+
+    .nav-links.open {
+
+        display: flex;
+
+    }
+
+}
