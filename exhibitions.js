@@ -356,8 +356,27 @@ function renderExhibitionArchive(exhibition, artworks){
 }
 
 
+/* =====================================================
+   ARCHIVE THEME SYSTEM
+
+   Preserves the visitor's theme preference across pages.
+===================================================== */
 
 
+function initializeArchiveTheme() {
+
+    const themeToggle = document.querySelector(".theme-toggle");
+
+    const savedTheme = localSotrage.getItem("atelier-theme");
+
+    const theme = savedTheme === "dark" || savedTheme === "light"
+        ? savedTheme
+        : "light";
+
+    applyArchiveTheme(theme);
+
+    themeToggle?.addEventListener("click", toggleArchiveTheme);
+}
 
 
 /* =====================================================
