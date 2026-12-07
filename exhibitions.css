@@ -567,3 +567,31 @@ body.dark-mode .moon-icon {
     color: var(--accent-gold);
     border-color: var(--accent-gold);
 }
+
+
+/* ==========================================================================
+   7. PREVIOUS EXHIBITION ARCHIVE
+   ========================================================================== */
+
+   .archive-collection {
+    padding: clamp(5rem, 9vw, 8rem) 0;
+    border-top: 1px solid var(--border);
+}
+
+/* Archive Section Heading */
+
+.archive-collection .section-header {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.archive-collection .section-header .eyebrow {
+    margin-bottom: 1rem;
+}
+
+.archive-collection .section-header h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text-primary);
+}
