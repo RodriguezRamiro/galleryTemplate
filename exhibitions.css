@@ -160,3 +160,232 @@ ul {
     padding-inline: var(--gutter);
 
 }
+
+
+
+/* ==========================================================================
+   3. HEADER NAVIGATION — SANCTUM THRESHOLD
+   ========================================================================== */
+
+   .site-header {
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background-color: color-mix(
+        in srgb,
+        var(--bg-primary) 90%,
+        transparent
+    );
+
+    backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+.navigation {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 5.25rem;
+
+}
+
+
+/* Studio Identity */
+
+.logo {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 500;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+}
+
+
+.logo::before {
+
+    content: "☉";
+
+    color: var(--accent-gold);
+    font-size: 1.15rem;
+    font-weight: 300;
+
+}
+
+
+/* Primary Navigation */
+
+.nav-links {
+
+    display: flex;
+    align-items: center;
+    gap: 2.75rem;
+
+}
+
+
+.nav-links a,
+.nav-dropdown-toggle {
+
+    font-size: 0.74rem;
+    font-weight: 400;
+
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+
+    color: var(--text-secondary);
+
+    transition: color 0.3s ease;
+
+}
+
+
+.nav-links a:hover,
+.nav-dropdown-toggle:hover {
+
+    color: var(--accent-gold);
+
+}
+
+
+/* Exhibition Dropdown */
+
+.nav-dropdown {
+
+    position: relative;
+
+}
+
+
+.nav-dropdown-menu {
+
+    position: absolute;
+
+    top: calc(100% + 1.35rem);
+    left: -1rem;
+
+    min-width: 230px;
+
+    background-color: var(--bg-elevated);
+
+    border: 1px solid var(--border-strong);
+
+    padding: 0.65rem 0;
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+
+}
+
+
+.nav-dropdown-menu[hidden] {
+
+    display: none;
+
+}
+
+
+.nav-dropdown-menu a {
+
+    display: block;
+
+    padding: 0.6rem 1.35rem;
+
+    font-size: 0.72rem;
+
+}
+
+
+/* Theme & Mobile Navigation Controls */
+
+.navigation-actions {
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+}
+
+
+.theme-toggle {
+
+    width: 2.35rem;
+    height: 2.35rem;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border);
+
+    transition:
+        border-color 0.35s ease,
+        color 0.35s ease;
+
+}
+
+
+.theme-toggle:hover {
+
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+
+}
+
+
+/* Theme Icons */
+
+.theme-icon svg {
+
+    width: 15px;
+    height: 15px;
+
+    stroke: currentColor;
+    stroke-width: 1.4;
+
+    fill: none;
+
+}
+
+
+.sun-icon {
+
+    display: none;
+
+}
+
+
+[data-theme="dark"] .sun-icon,
+body.dark-mode .sun-icon {
+
+    display: block;
+
+}
+
+
+[data-theme="dark"] .moon-icon,
+body.dark-mode .moon-icon {
+
+    display: none;
+
+}
+
+
+/* Hamburger — Enabled at Mobile Breakpoint */
+
+.menu-toggle {
+
+    display: none;
+
+}
