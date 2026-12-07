@@ -771,3 +771,108 @@ body.dark-mode .moon-icon {
     text-transform: uppercase;
     color: var(--text-muted);
 }
+
+
+
+/* ==========================================================================
+   9. RESPONSIVE LAYOUTS
+   ========================================================================== */
+
+/* Tablet and Smaller Desktop */
+
+@media (max-width: 960px) {
+
+    /* Featured Exhibition */
+
+    #featured-exhibition > article.archive-featured {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+        gap: 2.5rem;
+    }
+
+    /* Previous Exhibitions */
+
+    .archive-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem 2rem;
+    }
+
+    /* Footer */
+
+    .footer-main {
+        gap: 2rem;
+    }
+
+}
+
+/* Mobile Layout */
+
+@media (max-width: 720px) {
+
+    /* Archive Introduction */
+
+    .archive-intro {
+        padding: 4.5rem 0 3.5rem;
+    }
+
+    .archive-intro h1 {
+        font-size: clamp(2.8rem, 11vw, 4rem);
+    }
+
+    .archive-intro-text {
+        margin-top: 1.25rem;
+        font-size: 0.95rem;
+    }
+
+    /* Featured Exhibition */
+
+    .archive-featured-section {
+        padding: 4rem 0;
+    }
+
+    #featured-exhibition > article.archive-featured {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .archive-featured-details {
+        max-width: none;
+    }
+
+    .archive-featured-details h2 {
+        font-size: clamp(2.5rem, 9vw, 3.5rem);
+    }
+
+    /* Previous Exhibitions */
+
+    .archive-collection {
+        padding: 4rem 0;
+    }
+
+    .archive-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+
+    .archive-card-details h3 {
+        font-size: 2rem;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        padding-top: 3.5rem;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .footer-signature {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+}
