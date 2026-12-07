@@ -267,7 +267,7 @@ function renderExhibitionArchive(exhibition, artworks){
 
         // Find the leading artwork for this exhibtion.
 
-        const artwork = artwork.find(
+        const artwork = artworks.find(
             item =>
                 item.exhibition_id === exhibition.id
         );
