@@ -692,3 +692,82 @@ body.dark-mode .moon-icon {
     gap: 3rem;
     padding-bottom: 3.5rem;
 }
+
+
+/* Footer Identity */
+
+.footer-logo {
+    margin-bottom: 1rem;
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.footer-copy {
+    max-width: 42ch;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    font-weight: 300;
+    color: var(--text-secondary);
+}
+
+/* Footer Contact */
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.footer-email {
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.footer-email:hover {
+    color: var(--accent-gold);
+}
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: var(--accent-gold);
+}
+
+/* Footer Signature */
+
+.footer-signature {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.engineering,
+.edition {
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
