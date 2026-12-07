@@ -1,0 +1,43 @@
+/* //galleryTemplate/exhibitions.css */
+
+/* ==========================================================================
+   CRAFTMANCER STUDIOS
+   EXHIBITION ARCHIVE — INDEPENDENT STYLESHEET
+   ========================================================================== */
+
+   /* ==========================================================================
+   1. HERMETIC PALETTE & DESIGN TOKENS
+   ========================================================================== */
+
+   :root {
+
+    /* Albedo - Light MOde */
+
+    --bg-primary: #eae6df;
+    --bg-secondary: #e1dcd2;
+    --bg-elevated: #f3f0ea;
+
+    --text-primary: #171513;
+    --text-secondary: #4e4942;
+    --text-muted: #7d756b;
+
+    --accent-gold: #9a7532;
+    --accent-rubedo: #852b22;
+
+    --border: rgba(23, 21, 19, 0.16);
+    --border-strong: rgba(154, 117, 50, 0.45);
+
+    /* Typography */
+
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Geometry & Motion */
+
+    --container-max: 1280px;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --section-space: clamp(5.5rem, 11vw, 9.5rem);
+
+    --ease-esoteric: cubic-bezier(0.22, 1, 0.36, 1);
+
+}
