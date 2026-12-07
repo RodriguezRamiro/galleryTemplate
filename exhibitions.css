@@ -41,3 +41,24 @@
     --ease-esoteric: cubic-bezier(0.22, 1, 0.36, 1);
 
 }
+
+/* NIGREDO — Dark Mode */
+
+[data-theme="dark"],
+body.dark-mode {
+
+    --bg-primary: #0a0908;
+    --bg-secondary: #110f0d;
+    --bg-elevated: #171412;
+
+    --text-primary: #e8e2d6;
+    --text-secondary: #9c9488;
+    --text-muted: #635c53;
+
+    --accent-gold: #c8a256;
+    --accent-rubedo: #a83c30;
+
+    --border: rgba(200, 162, 86, 0.14);
+    --border-strong: rgba(200, 162, 86, 0.42);
+
+}
