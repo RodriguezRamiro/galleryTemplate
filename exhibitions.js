@@ -404,7 +404,7 @@ function applyArchiveTheme(theme){
     }
 
     themeToggle.setAttribute(
-        "arial-label",
+        "aria-label",
         theme === "dark"
             ? "switch to ligth mode"
             : "Switch to dark mode"
