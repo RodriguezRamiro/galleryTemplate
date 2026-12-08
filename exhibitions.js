@@ -420,6 +420,29 @@ function applyArchiveTheme(theme){
 
 function initializeArchiveNAvigation(){
 
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav-links");
+
+    if (!menuToggle || !navigation) {
+        return;
+    }
+
+    menuToggle.addEventListener("click", () => {
+
+        const isExpanded =
+            menuToggle.getAttribute("aria-expanded") === "true";
+
+            toggleArchiveNavigation(!isExpanded);
+    });
+
+    navigation.addEventListener("click", event => {
+
+        if (event.target.closest("a")) {
+            closeArchiveNavigation();
+
+        }
+    });
+
     
 }
 
