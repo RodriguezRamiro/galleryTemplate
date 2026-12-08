@@ -413,6 +413,17 @@ function applyArchiveTheme(theme){
 
 
 /* =====================================================
+   ARCHIVE NAVIGATION
+
+   Controls the mobile navigation drawer.
+===================================================== */
+
+function initializeArchiveNAvigation(){
+
+    
+}
+
+/* =====================================================
    START EXHIBITION ARCHIVE
 ===================================================== */
 
