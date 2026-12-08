@@ -416,4 +416,5 @@ function applyArchiveTheme(theme){
    START EXHIBITION ARCHIVE
 ===================================================== */
 
+initializeArchiveTheme();
 initializeExhibitionArchive();
