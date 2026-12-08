@@ -393,6 +393,24 @@ function toggleArchiveTheme() {
 }
 
 
+function applyArchiveTheme(theme){
+
+    document.documentElement.dataset.theme = theme;
+
+    const themeToggle = docuent.querySelector(".theme-toggle");
+
+    if (!themeToggle) {
+        return;
+    }
+
+    themeToggle.setAttribute(
+        "arial-label",
+        theme === "dark"
+            ? "switch to ligth mode"
+            : "Switch to dark mode"
+    );
+}
+
 
 /* =====================================================
    START EXHIBITION ARCHIVE
