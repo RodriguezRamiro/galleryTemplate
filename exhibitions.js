@@ -378,6 +378,21 @@ function initializeArchiveTheme() {
     themeToggle?.addEventListener("click", toggleArchiveTheme);
 }
 
+function toggleArchiveTheme() {
+
+    const currentTheme = document.documentElement.dataset.theme;
+
+    const nextTheme = currentTheme === "dark"
+        ? "light"
+        : "dark";
+
+    applyArchiveTheme(nextTheme);
+
+    localStorage.setItem("atelier-theme", nextTheme);
+
+}
+
+
 
 /* =====================================================
    START EXHIBITION ARCHIVE
