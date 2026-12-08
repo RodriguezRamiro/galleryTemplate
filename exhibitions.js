@@ -397,7 +397,7 @@ function applyArchiveTheme(theme){
 
     document.documentElement.dataset.theme = theme;
 
-    const themeToggle = docuent.querySelector(".theme-toggle");
+    const themeToggle = document.querySelector(".theme-toggle");
 
     if (!themeToggle) {
         return;
