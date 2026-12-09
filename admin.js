@@ -97,4 +97,8 @@ function intializeAdmin() {
         ? savedTheme
         : "light";
 
+        applyAdminTheme(theme);
+
+        themeToggle?.addEventListener("click", toggleAdminTheme);
+
 }
