@@ -102,3 +102,15 @@ function intializeAdmin() {
         themeToggle?.addEventListener("click", toggleAdminTheme);
 
 }
+
+function toggleAdmintheme() {
+
+    const currentTheme = document.documentElement.dataset.theme;
+
+    const nextTheme =
+        currentTheme === "dark"
+            ? "ligth"
+            : "dark";
+
+            
+}
