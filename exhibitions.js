@@ -443,8 +443,34 @@ function initializeArchiveNAvigation(){
         }
     });
 
-    
+    document.addEventListener("keydown", event => {
+
+        if ( event.key === "Escape") {
+            closeArchiveNavigation();
+        }
+    });
 }
+
+function toggleArchiveNavigation(open) {
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = docuemnt.querySelector(".nav-links");
+
+    if (!menuToggle || !navigation) {
+        return;
+    }
+
+    navigation.classList.toggle("open", open);
+
+    menuToggle.setAttribute("aria-expanded", String(open));
+
+    menuToggle.setAttribute(
+        "aria-label",
+        open ? "Close navigation menu" : "Open navigation menu"
+    );
+}
+
+
 
 /* =====================================================
    START EXHIBITION ARCHIVE
