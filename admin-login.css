@@ -141,3 +141,23 @@
     font-size: 0.9rem;
     line-height: 1.7;
 }
+
+
+/* ==========================================================================
+   4. ADMIN LOGIN FORM & INPUTS
+   ========================================================================== */
+
+   #admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+
+/* Individual form fields */
+
+.admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
