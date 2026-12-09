@@ -454,7 +454,7 @@ function initializeArchiveNAvigation(){
 function toggleArchiveNavigation(open) {
 
     const menuToggle = document.querySelector(".menu-toggle");
-    const navigation = docuemnt.querySelector(".nav-links");
+    const navigation = document.querySelector(".nav-links");
 
     if (!menuToggle || !navigation) {
         return;
