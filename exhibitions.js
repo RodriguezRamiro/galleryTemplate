@@ -481,4 +481,5 @@ function closeArchiveNavigation() {
 ===================================================== */
 
 initializeArchiveTheme();
+initializeArchiveNAvigation();
 initializeExhibitionArchive();
