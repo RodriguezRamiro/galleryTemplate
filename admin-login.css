@@ -224,3 +224,96 @@
 
     transition: background-color 5000s ease-in-out 0s;
 }
+
+
+
+/* ==========================================================================
+   5. ADMIN LOGIN ACTIONS & FEEDBACK
+   ========================================================================== */
+
+
+/* Submit button */
+
+.admin-submit {
+    width: 100%;
+    min-height: 3.4rem;
+
+    margin-top: 0.5rem;
+    padding: 0.9rem 1.5rem;
+
+    background: var(--text-primary);
+    color: var(--bg-primary);
+
+    border: 1px solid var(--text-primary);
+    border-radius: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+.admin-submit:hover {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: #ffffff;
+}
+
+
+.admin-submit:focus-visible,
+.admin-forgot-password:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 4px;
+}
+
+
+/* Password recovery link */
+
+.admin-forgot-password {
+    align-self: center;
+
+    margin-top: 0.25rem;
+
+    color: var(--text-muted);
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+
+.admin-forgot-password:hover {
+    color: var(--accent-gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* Authentication feedback */
+
+.admin-message {
+    min-height: 1.25rem;
+
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.6;
+
+    text-align: center;
+}
