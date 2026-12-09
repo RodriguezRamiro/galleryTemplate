@@ -1,0 +1,23 @@
+/* //galleryTemplate/admin-login.css */
+
+/* ==========================================================================
+   CRAFTMANCER STUDIOS
+   ADMIN LOGIN — INDEPENDENT STYLESHEET
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. ADMIN LOGIN FOUNDATION
+   ========================================================================== */
+
+   .admin-page {
+    width: min(calc(100% - 3rem), var(--container-max, 1280px));
+    min-height: calc(100vh - 5.25rem);
+    margin: 0 auto;
+    padding: clamp(4rem, 9vw, 7rem) 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
