@@ -87,7 +87,7 @@ forgotPasswordLink.addEventListener("click", async (event) => {
    Preserves the visitor's theme preference across pages.
 ===================================================== */
 
-function intializeAdmin() {
+function initializeAdminTheme() {
 
     const themeToggle = docuemnt.querySelector(".theme-toggle");
     const savedTheme = localStorage.getItme("atelier-theme");
@@ -112,5 +112,31 @@ function toggleAdmintheme() {
             ? "ligth"
             : "dark";
 
-            
+    applyAdminTheme(nextTheme);
+
+    localStorage.setItem("atelier-theme", nextTheme);
 }
+
+
+function applyAdminTheme(theme) {
+
+    document.documentElement.dataset.theme = theme;
+
+    const themeToggle = document.querySelector(".theme-toggle");
+
+    if (!themeToggle) {
+        return;
+    }
+
+    themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark"
+            ? "Switch to light mode"
+            : "Switch to dark mode"
+    );
+}
+
+
+/* Initialize admin theme */
+
+initializeAdminTheme();
