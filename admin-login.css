@@ -202,3 +202,25 @@
 }
 
 
+/* Input focus state */
+
+.admin-field input:focus {
+    border-color: var(--accent-gold);
+
+    box-shadow:
+        0 0 0 2px rgba(154, 117, 50, 0.12);
+}
+
+
+/* Browser autofill appearance */
+
+.admin-field input:-webkit-autofill,
+.admin-field input:-webkit-autofill:hover,
+.admin-field input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-primary);
+
+    box-shadow:
+        0 0 0 1000px var(--bg-primary) inset;
+
+    transition: background-color 5000s ease-in-out 0s;
+}
