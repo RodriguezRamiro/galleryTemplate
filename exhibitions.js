@@ -470,6 +470,10 @@ function toggleArchiveNavigation(open) {
     );
 }
 
+function closeArchiveNavigation() {
+
+    toggleArchiveNavigation(false);
+}
 
 
 /* =====================================================
