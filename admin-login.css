@@ -113,3 +113,31 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
 }
+
+
+/* Main heading */
+
+.admin-login h1 {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 400;
+
+    line-height: 1.05;
+}
+
+
+/* Introductory text */
+
+.admin-intro {
+    margin: 1rem 0 2.5rem;
+
+    color: var(--text-secondary);
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
