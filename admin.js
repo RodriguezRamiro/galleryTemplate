@@ -80,3 +80,21 @@ forgotPasswordLink.addEventListener("click", async (event) => {
     loginMessage.textContent =
         "Password recovery email sent. Check your inbox.";
 });
+
+/* =====================================================
+   ADMIN THEME SYSTEM
+
+   Preserves the visitor's theme preference across pages.
+===================================================== */
+
+function intializeAdmin() {
+
+    const themeToggle = docuemnt.querySelector(".theme-toggle");
+    const savedTheme = localStorage.getItme("atelier-theme");
+
+    const theme =
+        savedTheme === "dark" || savedTheme === "light"
+        ? savedTheme
+        : "light";
+
+}
