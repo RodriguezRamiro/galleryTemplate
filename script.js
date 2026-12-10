@@ -1479,7 +1479,6 @@ function initializeAccessibility() {
 
 async function initializeExperience() {
 
-    initializeTheme();
     initializeNavigation();
     initializeExhibitionDropdown();
     initializeHeader();
