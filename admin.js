@@ -89,7 +89,7 @@ forgotPasswordLink.addEventListener("click", async (event) => {
 
 function initializeAdminTheme() {
 
-    const themeToggle = docuemnt.querySelector(".theme-toggle");
+    const themeToggle = document.querySelector(".theme-toggle");
     const savedTheme = localStorage.getItem("atelier-theme");
 
     const theme =
