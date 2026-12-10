@@ -424,6 +424,6 @@ function closeArchiveNavigation() {
    START EXHIBITION ARCHIVE
 ===================================================== */
 
-initializeArchiveTheme();
+
 initializeArchiveNAvigation();
 initializeExhibitionArchive();
