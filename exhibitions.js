@@ -357,62 +357,6 @@ function renderExhibitionArchive(exhibition, artworks){
 
 
 /* =====================================================
-   ARCHIVE THEME SYSTEM
-
-   Preserves the visitor's theme preference across pages.
-===================================================== */
-
-
-function initializeArchiveTheme() {
-
-    const themeToggle = document.querySelector(".theme-toggle");
-
-    const savedTheme = localStorage.getItem("atelier-theme");
-
-    const theme = savedTheme === "dark" || savedTheme === "light"
-        ? savedTheme
-        : "light";
-
-    applyArchiveTheme(theme);
-
-    themeToggle?.addEventListener("click", toggleArchiveTheme);
-}
-
-function toggleArchiveTheme() {
-
-    const currentTheme = document.documentElement.dataset.theme;
-
-    const nextTheme = currentTheme === "dark"
-        ? "light"
-        : "dark";
-
-    applyArchiveTheme(nextTheme);
-
-    localStorage.setItem("atelier-theme", nextTheme);
-
-}
-
-
-function applyArchiveTheme(theme){
-
-    document.documentElement.dataset.theme = theme;
-
-    const themeToggle = document.querySelector(".theme-toggle");
-
-    if (!themeToggle) {
-        return;
-    }
-
-    themeToggle.setAttribute(
-        "aria-label",
-        theme === "dark"
-            ? "switch to ligth mode"
-            : "Switch to dark mode"
-    );
-}
-
-
-/* =====================================================
    ARCHIVE NAVIGATION
 
    Controls the mobile navigation drawer.
