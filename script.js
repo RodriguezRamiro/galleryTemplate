@@ -27,7 +27,7 @@
    Architecture
 
    01 — Global Elements
-   02 — Theme System
+   02 — Shared Theme System (theme.js)
    03 — Navigation
    04 — Header Behavior
    05 — Scroll Reveal
